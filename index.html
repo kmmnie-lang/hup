@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #06181b;
+            --bg-dark: #0f2f45;
             --table-teal: #0b2e34;
             --table-border: #d4af37;
             --cell-bg: #0f3d44;
@@ -33,8 +33,8 @@
             padding-right: max(6px, env(safe-area-inset-right));
             background-color: var(--bg-dark);
             background-image:
-                radial-gradient(circle at 50% 44%, rgba(20, 96, 110, 0.62) 0%, rgba(7, 30, 35, 0.92) 58%, #02090b 100%),
-                repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 2px, transparent 2px, transparent 8px);
+                radial-gradient(ellipse at 50% 46%, #2a6c8a 0%, #1b4b66 42%, #0f2f45 74%, #071a29 100%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 2px, transparent 2px, transparent 9px);
             font-family: 'Inter', sans-serif;
             color: #f8fafc;
             overflow: hidden;
@@ -86,7 +86,8 @@
                 height: 30px !important;
                 font-size: 13px !important;
             }
-            .dice-face {
+            .compact-header .dice-face,
+            .compact-footer .dice-face {
                 width: 15px !important;
                 height: 15px !important;
                 padding: 1.5px !important;
@@ -137,9 +138,9 @@
         }
 
         .bet-cell {
-            background: linear-gradient(180deg, rgba(16, 67, 75, 0.88) 0%, rgba(10, 44, 50, 0.95) 100%);
-            border: 1px solid rgba(245, 158, 11, 0.38);
-            border-radius: 9px;
+            background: linear-gradient(180deg, rgba(20, 66, 96, 0.62) 0%, rgba(9, 36, 58, 0.80) 100%);
+            border: 1px solid rgba(160, 205, 235, 0.30);
+            border-radius: 7px;
             transition: transform 0.12s ease, border-color 0.12s ease;
             position: relative;
             cursor: pointer;
@@ -151,8 +152,8 @@
         }
 
         .bet-cell:hover {
-            background: rgba(22, 86, 96, 0.96);
-            border-color: #fde047;
+            background: rgba(30, 100, 140, 0.78);
+            border-color: #fde68a;
         }
 
         .bet-cell:active {
@@ -210,16 +211,17 @@
         }
 
         .dice-face {
-            width: 20px;
-            height: 20px;
+            --d: 20px;
+            width: var(--d);
+            height: var(--d);
             background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 65%, #cbd5e1 100%);
-            border-radius: 4.5px;
+            border-radius: calc(var(--d) * 0.2);
             box-shadow: 0 2px 4px rgba(0,0,0,0.7), inset 0 1px 1px #ffffff;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             grid-template-rows: repeat(3, 1fr);
-            padding: 2.5px;
-            gap: 1px;
+            padding: calc(var(--d) * 0.13);
+            gap: calc(var(--d) * 0.04);
             flex-shrink: 0;
         }
 
@@ -288,23 +290,6 @@
         .chip-50m { background: radial-gradient(circle, #be185d 0%, #500724 100%); border-color: #fde047; }
         .chip-100m { background: radial-gradient(circle, #f59e0b 0%, #1e1b4b 100%); border-color: #ffffff; box-shadow: 0 0 10px rgba(251,191,36,0.6); }
         .chip-allin { background: radial-gradient(circle, #ef4444 0%, #090d16 100%); border-color: #fde047; font-size: 9px !important; }
-
-        /* Phỉnh nhỏ gọn sát góc dưới phải của ô, tuyệt đối không che số & xúc xắc ở giữa ô */
-        .board-chip-scatter {
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            font-size: 0px;
-            color: transparent;
-            border: 1.5px dashed rgba(255,255,255,0.88);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.9);
-            position: absolute;
-            bottom: 2px;
-            right: 2px;
-            pointer-events: none;
-            opacity: 0.85;
-            z-index: 8;
-        }
 
         .shaker-dome {
             width: 72px;
@@ -673,6 +658,91 @@
             .squeeze-bowl-knob::after { font-size: 8px; }
             .squeeze-dice-3d { width: 42px; height: 42px; border-radius: 10px; padding: 5px; }
         }
+
+        /* =====================================================================
+           GIAO DIỆN BÀN CƯỢC MỚI - bám theo bố cục ảnh tham chiếu
+           Bàn thiết kế cố định 880px rồi tự scale vừa khung (fitBoardToScreen)
+           ===================================================================== */
+        #sicboBoard { padding: 14px 6px 6px; }
+        #sicboGridInner { width: 880px; display: flex; flex-direction: column; gap: 6px; }
+
+        .row-top { display: grid; gap: 5px; height: 124px;
+            grid-template-columns: minmax(0,1.15fr) minmax(0,1.65fr) minmax(0,1.1fr) minmax(0,.72fr) minmax(0,1.1fr) minmax(0,1.65fr) minmax(0,1.15fr); }
+        .row-sum { display: grid; gap: 4px; height: 70px; grid-template-columns: repeat(14, minmax(0, 1fr)); }
+        .row-pair { display: grid; gap: 4px; height: 82px; grid-template-columns: 34px repeat(15, minmax(0, 1fr)) 34px; }
+        .row-single { display: grid; gap: 6px; height: 52px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .col-stack { display: flex; flex-direction: column; gap: 5px; min-width: 0; min-height: 0; }
+        .col-stack > .bet-cell { flex: 1 1 0; min-height: 0; }
+
+        /* XỈU / TÀI */
+        .side-big { padding: 0 4px; gap: 1px; }
+        .side-big.xiu { border-radius: 40px 8px 8px 12px; background: linear-gradient(180deg, rgba(36,120,170,.60) 0%, rgba(10,44,76,.85) 100%); }
+        .side-big.tai { border-radius: 8px 40px 12px 8px; background: linear-gradient(180deg, rgba(120,40,52,.55) 0%, rgba(10,44,76,.85) 100%); }
+        .big-word { font-size: 46px; line-height: 1; font-weight: 800; -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .big-xiu { background-image: linear-gradient(180deg, #d9f6ff 0%, #38c3ff 55%, #1479d8 100%); filter: drop-shadow(0 2px 8px rgba(56,189,248,.7)); }
+        .big-tai { background-image: linear-gradient(180deg, #ffd7c9 0%, #ff4a4a 55%, #c40f1d 100%); filter: drop-shadow(0 2px 8px rgba(244,63,94,.7)); }
+        .big-odds { font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 17px; color: #f1f5f9; margin-top: 4px; }
+        .big-range { font-size: 10px; font-weight: 600; color: rgba(226,238,248,.7); }
+
+        /* LẺ / CHẴN */
+        .parity-cell { flex: none !important; height: 42px; flex-direction: row; gap: 8px; }
+        .parity-word { font-size: 22px; font-weight: 700; color: #ecdfae; line-height: 1; }
+        .parity-odds { font-size: 12px; font-weight: 700; color: #cfdbe4; }
+
+        /* Cặp đôi: 2 xúc xắc xếp dọc */
+        .dbl-cell { gap: 3px; padding: 3px 0; }
+        .dbl-cell .dice-face { --d: 26px; }
+        .dice-col { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+        .dice-row { display: flex; align-items: center; justify-content: center; gap: 3px; }
+        .odds-mini { font-size: 10px; font-weight: 700; color: #f3dd9a; line-height: 1; }
+
+        /* Bộ ba */
+        .trp-cell { padding: 2px; }
+        .trp-cell .dice-face { --d: 26px; }
+        .any-triple { background: linear-gradient(180deg, rgba(24,84,120,.80) 0%, rgba(10,44,70,.9) 100%); border-color: rgba(253,224,71,.45); gap: 8px; padding: 0 2px; text-align: center; }
+        .any-title { font-size: 13px; line-height: 1.15; font-weight: 800; color: #f6e7a8; }
+        .any-odds { font-size: 14px; font-weight: 800; color: #fff; }
+
+        /* Tổng điểm */
+        .sum-num { font-family: 'Chakra Petch', sans-serif; font-size: 30px; line-height: 1; font-weight: 700; color: #fff; text-shadow: 0 0 10px rgba(130,210,255,.45); }
+        .sum-odds { font-size: 11px; font-weight: 700; color: #e7eef3; margin-top: 4px; }
+
+        /* Cặp số */
+        .pair-cell .dice-face { --d: 30px; }
+        .pair-cell { padding: 0; }
+        .ratio-cell { border-radius: 7px; background: rgba(6,28,46,.55); border: 1px solid rgba(160,205,235,.22);
+            display: flex; align-items: center; justify-content: center; font-family: 'Chakra Petch', sans-serif; font-size: 12px; font-weight: 700; color: #f3dd9a; }
+
+        /* Một viên */
+        .single-cell { flex-direction: row; justify-content: space-between; padding: 0 20px; }
+        .single-cell .dice-face { --d: 32px; }
+        .single-name { font-family: 'Chakra Petch', sans-serif; font-size: 20px; font-weight: 700; color: #f3e4b0; letter-spacing: .02em; }
+
+        .rate-note { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 11px; font-weight: 700; color: #d5e4ee; line-height: 1; padding: 2px 0 0; }
+
+        /* Cell trống: bỏ viền vàng ở các ô thắng cho đồng bộ tông xanh */
+        .bet-cell.winner { background: rgba(217, 119, 6, 0.70); }
+
+        /* Thanh chip phía dưới: không bị cắt, không tràn */
+        .chip-bar { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px;
+            background: rgba(4, 20, 32, .55); border: 1px solid rgba(255,255,255,.14); border-radius: 9999px; padding: 0 8px; max-width: 760px; margin: 0 auto; }
+        #chipScroller { flex: 0 0 auto; width: 0; padding: 12px 8px 7px; display: flex; align-items: center; gap: 8px; overflow-x: auto;
+            scroll-snap-type: x mandatory; scroll-padding-left: 8px; }
+        #chipScroller .chip-btn { scroll-snap-align: start; flex-shrink: 0; }
+        .ctl-pill { height: 36px; min-width: 36px; padding: 0 12px; border-radius: 12px; background: rgba(71, 85, 99, .72); border: 1px solid rgba(255,255,255,.22);
+            color: #f1f5f9; font-family: 'Chakra Petch', sans-serif; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: transform .1s, filter .1s; }
+        .ctl-pill:hover { filter: brightness(1.2); }
+        .ctl-pill:active { transform: scale(.95); }
+
+        /* Nút COPY MD5 */
+        .copy-btn { border-radius: 9999px; padding: 1px 8px; font-size: 9px; font-weight: 800; color: #fff; background: linear-gradient(180deg, #3b8dff, #1d4ed8); border: 1px solid rgba(255,255,255,.55); line-height: 1.5; flex-shrink: 0; }
+        .copy-btn:active { transform: scale(.94); }
+
+        @media screen and (max-height: 520px) and (orientation: landscape) {
+            #chipScroller { padding: 8px 6px 5px; gap: 6px; }
+            .ctl-pill { height: 30px; min-width: 30px; padding: 0 9px; font-size: 12px; border-radius: 10px; }
+            .chip-bar { padding: 0 5px; }
+        }
     </style>
 </head>
 <body class="justify-between p-1 sm:p-2">
@@ -688,7 +758,7 @@
     </div>
 
     <!-- TẦNG 1: THANH THÔNG TIN TRÊN CÙNG -->
-    <header class="compact-header w-full max-w-7xl mx-auto flex items-center justify-between gap-1 px-2 py-0.5 shrink-0 overflow-hidden">
+    <header class="compact-header w-full max-w-[1500px] mx-auto flex items-center justify-between gap-1 px-2 py-0.5 shrink-0 overflow-hidden">
         <div class="flex items-center gap-1.5 min-w-0 shrink">
             <button id="btnRules" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-900/80 border border-amber-400/70 text-amber-300 flex items-center justify-center font-bold text-xs shadow hover:brightness-125 transition shrink-0" title="Luật chơi & Tỷ lệ">
                 ?
@@ -742,128 +812,127 @@
                     <span>PHIÊN ID: <span id="sessionId" class="font-mono text-white">#3567641</span></span>
                     <span class="text-emerald-400">CƯỢC: <span id="currentTotalBet" class="font-display text-amber-300">0</span></span>
                 </div>
-                <div class="text-[7.5px] sm:text-[8.5px] font-mono text-slate-300/90 leading-tight truncate max-w-[135px] sm:max-w-[185px]">
-                    MD5: <span id="sessionMd5">99937e6c1f1a161a068c44833fe3fe2a</span>
+                <div class="flex items-center gap-1 mt-0.5">
+                    <div class="text-[7.5px] sm:text-[8.5px] font-mono text-slate-300/90 leading-tight truncate max-w-[110px] sm:max-w-[160px]">
+                        MD5: <span id="sessionMd5">99937e6c1f1a161a068c44833fe3fe2a</span>
+                    </div>
+                    <button id="btnCopyMd5" class="copy-btn" title="Sao chép mã MD5">COPY</button>
                 </div>
             </div>
         </div>
     </header>
 
     <!-- TẦNG 2 & 3: NGƯỜI CHƠI HAI BÊN + BÀN CƯỢC SICBO TRUNG TÂM -->
-    <main id="mainPlayArea" class="w-full max-w-7xl mx-auto flex-1 min-h-0 py-0.5 px-0.5 flex items-center justify-between gap-0.5 relative overflow-hidden">
+    <main id="mainPlayArea" class="w-full max-w-[1500px] mx-auto flex-1 min-h-0 py-0.5 px-0.5 flex items-center justify-between gap-0.5 relative overflow-hidden">
         
         <div id="leftPlayers" class="side-players-col flex flex-col justify-around h-full gap-1 w-20 sm:w-24 shrink-0"></div>
 
-        <!-- BÀN CƯỢC SICBO TRUNG TÂM (LẤP ĐẦY TRỌN VẸN KHÔNG GIAN GIỮA 2 THANH) -->
+        <!-- BÀN CƯỢC SICBO TRUNG TÂM (BUNG RỘNG KHỚP TỶ LỆ MÀN NGANG) -->
         <div id="boardViewport" class="flex-1 h-full flex items-center justify-center overflow-hidden relative">
             <div id="sicboBoard" class="casino-table flex items-center justify-center origin-center shrink-0">
-                <div id="sicboGridInner" class="w-[580px] flex flex-col gap-1.5">
+                <div id="sicboGridInner">
                     
-                    <!-- HÀNG 1: XỈU | LẺ | BỘ ĐÔI | BỘ BA | CHẴN | TÀI -->
-                    <div class="row-top-cells grid grid-cols-12 gap-1.5 h-36">
-                        <div class="bet-cell col-span-2 rounded-tl-[26px] rounded-bl-xl bg-gradient-to-b from-sky-950/80 to-teal-950/95" data-bet="XIU" data-odds="2">
-                            <span class="font-display text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-cyan-200 via-sky-400 to-blue-600 drop-shadow-[0_2px_10px_rgba(56,189,248,0.75)]">XỈU</span>
-                            <span class="text-xs font-extrabold text-amber-200 mt-0.5">1:2</span>
-                            <span class="text-[9px] text-sky-200/75 font-semibold">(4 - 10)</span>
+                    <!-- HÀNG 1: XỈU | LẺ + ĐÔI | BỘ BA 1-3 | BỘ BA BẤT KỲ | BỘ BA 4-6 | CHẴN + ĐÔI | TÀI -->
+                    <div class="row-top">
+                        <div class="bet-cell side-big xiu" data-bet="XIU" data-odds="2">
+                            <span class="big-word big-xiu font-display">XỈU</span>
+                            <span class="big-odds">1:2</span>
+                            <span class="big-range">(4 - 10)</span>
                         </div>
 
-                        <div class="col-span-3 flex flex-col gap-1">
-                            <div class="bet-cell flex-1" data-bet="LE" data-odds="2">
-                                <span class="font-display text-xl font-bold text-amber-300">LẺ</span>
-                                <span class="text-[11px] text-slate-200">1:2</span>
+                        <div class="col-stack">
+                            <div class="bet-cell parity-cell" data-bet="LE" data-odds="2">
+                                <span class="parity-word font-display">LẺ</span>
+                                <span class="parity-odds">1:2</span>
                             </div>
-                            <div class="grid grid-cols-3 gap-1 flex-1">
-                                <div class="bet-cell" data-bet="DOUBLE_1" data-odds="11">
-                                    <div class="flex gap-0.5" data-dice="1,1"></div>
-                                    <span class="text-[10px] text-amber-200 mt-0.5">1:11</span>
-                                </div>
-                                <div class="bet-cell" data-bet="DOUBLE_2" data-odds="11">
-                                    <div class="flex gap-0.5" data-dice="2,2"></div>
-                                    <span class="text-[10px] text-amber-200 mt-0.5">1:11</span>
-                                </div>
-                                <div class="bet-cell" data-bet="DOUBLE_3" data-odds="11">
-                                    <div class="flex gap-0.5" data-dice="3,3"></div>
-                                    <span class="text-[10px] text-amber-200 mt-0.5">1:11</span>
-                                </div>
+                            <div class="grid grid-cols-3 gap-[5px]" style="flex:1 1 0;min-height:0;">
+                            <div class="bet-cell dbl-cell" data-bet="DOUBLE_1" data-odds="11">
+                                <div class="dice-col" data-dice="1,1"></div>
+                                <span class="odds-mini">1:11</span>
                             </div>
-                        </div>
-
-                        <div class="col-span-2 grid grid-cols-3 gap-1">
-                            <div class="flex flex-col gap-1">
-                                <div class="bet-cell flex-1 p-0.5" data-bet="TRIPLE_1" data-odds="210" title="Bộ ba 1 (1:210)">
-                                    <div class="flex gap-0.5 scale-75" data-dice="1,1,1"></div>
-                                </div>
-                                <div class="bet-cell flex-1 p-0.5" data-bet="TRIPLE_2" data-odds="210" title="Bộ ba 2 (1:210)">
-                                    <div class="flex gap-0.5 scale-75" data-dice="2,2,2"></div>
-                                </div>
-                                <div class="bet-cell flex-1 p-0.5" data-bet="TRIPLE_3" data-odds="210" title="Bộ ba 3 (1:210)">
-                                    <div class="flex gap-0.5 scale-75" data-dice="3,3,3"></div>
-                                </div>
+                            <div class="bet-cell dbl-cell" data-bet="DOUBLE_2" data-odds="11">
+                                <div class="dice-col" data-dice="2,2"></div>
+                                <span class="odds-mini">1:11</span>
                             </div>
-
-                            <div class="bet-cell px-0.5 text-center bg-teal-900/90 border-amber-400/60" data-bet="ANY_TRIPLE" data-odds="35">
-                                <span class="font-display text-[10px] leading-tight font-bold text-amber-300">BỘ BA<br>BẤT KỲ</span>
-                                <span class="text-[11px] font-extrabold text-white mt-1">1:35</span>
+                            <div class="bet-cell dbl-cell" data-bet="DOUBLE_3" data-odds="11">
+                                <div class="dice-col" data-dice="3,3"></div>
+                                <span class="odds-mini">1:11</span>
                             </div>
-
-                            <div class="flex flex-col gap-1">
-                                <div class="bet-cell flex-1 p-0.5" data-bet="TRIPLE_4" data-odds="210" title="Bộ ba 4 (1:210)">
-                                    <div class="flex gap-0.5 scale-75" data-dice="4,4,4"></div>
-                                </div>
-                                <div class="bet-cell flex-1 p-0.5" data-bet="TRIPLE_5" data-odds="210" title="Bộ ba 5 (1:210)">
-                                    <div class="flex gap-0.5 scale-75" data-dice="5,5,5"></div>
-                                </div>
-                                <div class="bet-cell flex-1 p-0.5" data-bet="TRIPLE_6" data-odds="210" title="Bộ ba 6 (1:210)">
-                                    <div class="flex gap-0.5 scale-75" data-dice="6,6,6"></div>
-                                </div>
                             </div>
                         </div>
 
-                        <div class="col-span-3 flex flex-col gap-1">
-                            <div class="bet-cell flex-1" data-bet="CHAN" data-odds="2">
-                                <span class="font-display text-xl font-bold text-amber-300">CHẴN</span>
-                                <span class="text-[11px] text-slate-200">1:2</span>
+                        <div class="col-stack">
+                            <div class="bet-cell trp-cell" data-bet="TRIPLE_1" data-odds="210" title="Bộ ba 1 (1:210)">
+                                <div class="dice-row" data-dice="1,1,1"></div>
                             </div>
-                            <div class="grid grid-cols-3 gap-1 flex-1">
-                                <div class="bet-cell" data-bet="DOUBLE_4" data-odds="11">
-                                    <div class="flex gap-0.5" data-dice="4,4"></div>
-                                    <span class="text-[10px] text-amber-200 mt-0.5">1:11</span>
-                                </div>
-                                <div class="bet-cell" data-bet="DOUBLE_5" data-odds="11">
-                                    <div class="flex gap-0.5" data-dice="5,5"></div>
-                                    <span class="text-[10px] text-amber-200 mt-0.5">1:11</span>
-                                </div>
-                                <div class="bet-cell" data-bet="DOUBLE_6" data-odds="11">
-                                    <div class="flex gap-0.5" data-dice="6,6"></div>
-                                    <span class="text-[10px] text-amber-200 mt-0.5">1:11</span>
-                                </div>
+                            <div class="bet-cell trp-cell" data-bet="TRIPLE_2" data-odds="210" title="Bộ ba 2 (1:210)">
+                                <div class="dice-row" data-dice="2,2,2"></div>
+                            </div>
+                            <div class="bet-cell trp-cell" data-bet="TRIPLE_3" data-odds="210" title="Bộ ba 3 (1:210)">
+                                <div class="dice-row" data-dice="3,3,3"></div>
                             </div>
                         </div>
 
-                        <div class="bet-cell col-span-2 rounded-tr-[26px] rounded-br-xl bg-gradient-to-b from-rose-950/80 to-teal-950/95" data-bet="TAI" data-odds="2">
-                            <span class="font-display text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-rose-400 to-red-600 drop-shadow-[0_2px_10px_rgba(244,63,94,0.75)]">TÀI</span>
-                            <span class="text-xs font-extrabold text-amber-200 mt-0.5">1:2</span>
-                            <span class="text-[9px] text-rose-200/75 font-semibold">(11 - 17)</span>
+                        <div class="bet-cell any-triple" data-bet="ANY_TRIPLE" data-odds="35">
+                            <span class="any-title font-display">BỘ BA<br>BẤT<br>KỲ</span>
+                            <span class="any-odds">1:35</span>
+                        </div>
+
+                        <div class="col-stack">
+                            <div class="bet-cell trp-cell" data-bet="TRIPLE_4" data-odds="210" title="Bộ ba 4 (1:210)">
+                                <div class="dice-row" data-dice="4,4,4"></div>
+                            </div>
+                            <div class="bet-cell trp-cell" data-bet="TRIPLE_5" data-odds="210" title="Bộ ba 5 (1:210)">
+                                <div class="dice-row" data-dice="5,5,5"></div>
+                            </div>
+                            <div class="bet-cell trp-cell" data-bet="TRIPLE_6" data-odds="210" title="Bộ ba 6 (1:210)">
+                                <div class="dice-row" data-dice="6,6,6"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-stack">
+                            <div class="bet-cell parity-cell" data-bet="CHAN" data-odds="2">
+                                <span class="parity-word font-display">CHẴN</span>
+                                <span class="parity-odds">1:2</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-[5px]" style="flex:1 1 0;min-height:0;">
+                            <div class="bet-cell dbl-cell" data-bet="DOUBLE_4" data-odds="11">
+                                <div class="dice-col" data-dice="4,4"></div>
+                                <span class="odds-mini">1:11</span>
+                            </div>
+                            <div class="bet-cell dbl-cell" data-bet="DOUBLE_5" data-odds="11">
+                                <div class="dice-col" data-dice="5,5"></div>
+                                <span class="odds-mini">1:11</span>
+                            </div>
+                            <div class="bet-cell dbl-cell" data-bet="DOUBLE_6" data-odds="11">
+                                <div class="dice-col" data-dice="6,6"></div>
+                                <span class="odds-mini">1:11</span>
+                            </div>
+                            </div>
+                        </div>
+
+                        <div class="bet-cell side-big tai" data-bet="TAI" data-odds="2">
+                            <span class="big-word big-tai font-display">TÀI</span>
+                            <span class="big-odds">1:2</span>
+                            <span class="big-range">(11 - 17)</span>
                         </div>
                     </div>
 
                     <!-- HÀNG 2: CƯỢC TỔNG ĐIỂM (4 - 17) -->
-                    <div id="sumRow" class="row-mid-cells grid gap-1 h-16" style="grid-template-columns: repeat(14, minmax(0, 1fr));"></div>
+                    <div id="sumRow" class="row-sum"></div>
 
-                    <!-- HÀNG 3: CƯỢC CẶP SỐ (CỘT NHÃN 1:7 Ở 2 ĐẦU TRÁI/PHẢI + 15 CẶP SỐ) -->
-                    <div id="pairRow" class="row-mid-cells grid gap-1 h-[74px]" style="grid-template-columns: 24px repeat(15, minmax(0, 1fr)) 24px;"></div>
-
-                    <!-- GHI CHÚ TỶ LỆ -->
-                    <div class="flex justify-around items-center text-[9px] font-bold text-amber-300/90 tracking-wider py-0.5 bg-teal-950/40 rounded">
-                        <span>1:2 KHI CÓ 1 VIÊN</span>
-                        <span>•</span>
-                        <span>1:3 KHI CÓ 2 VIÊN</span>
-                        <span>•</span>
-                        <span>1:4 KHI CÓ 3 VIÊN</span>
-                    </div>
+                    <!-- HÀNG 3: CƯỢC CẶP SỐ -->
+                    <div id="pairRow" class="row-pair"></div>
 
                     <!-- HÀNG 4: CƯỢC ĐƠN LẺ 1 MẶT -->
-                    <div id="singleRow" class="row-bot-cells grid grid-cols-6 gap-1.5 h-14"></div>
+                    <div id="singleRow" class="row-single"></div>
+
+                    <!-- GHI CHÚ TỶ LỆ -->
+                    <div class="rate-note">
+                        <span>1:2 KHI CÓ 1 VIÊN</span>
+                        <span>1:3 KHI CÓ 2 VIÊN</span>
+                        <span>1:4 KHI CÓ 3 VIÊN</span>
+                    </div>
 
                 </div>
             </div>
@@ -909,7 +978,7 @@
     </main>
 
     <!-- TẦNG 4: THANH ĐIỀU KHIỂN DƯỚI -->
-    <footer class="compact-footer w-full max-w-7xl mx-auto px-2 py-0.5 flex items-center justify-between gap-1.5 shrink-0">
+    <footer class="compact-footer w-full max-w-[1500px] mx-auto px-2 py-1 flex items-center gap-2 shrink-0">
         
         <div id="playerProfileBox" class="relative flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button id="btnFutureEye" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-amber-500/60 text-slate-300 flex items-center justify-center transition active:scale-90 shrink-0" title="Xem trước tương lai (Bấm để bật/tắt)">
@@ -934,7 +1003,7 @@
             </div>
 
             <div id="playerAvatar" class="relative hidden sm:block transition-transform duration-300">
-                <div class="w-10 h-10 rounded-full avatar-ring overflow-hidden flex items-center justify-center bg-gradient-to-br from-amber-500 to-rose-600 text-lg font-bold shadow-lg">
+                <div class="w-11 h-11 rounded-full avatar-ring overflow-hidden flex items-center justify-center bg-gradient-to-br from-amber-500 to-rose-600 text-xl font-bold shadow-lg">
                     👑
                 </div>
             </div>
@@ -947,12 +1016,12 @@
             </div>
         </div>
 
-        <div class="flex items-center gap-1 min-w-0">
+        <div id="chipBar" class="chip-bar">
             <button id="btnChipPrev" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-amber-500/60 text-amber-300 flex items-center justify-center font-bold text-[10px] shadow-md active:scale-90 transition shrink-0" title="Trượt sang trái">
                 ◀
             </button>
 
-            <div id="chipScroller" class="flex items-center gap-1.5 sm:gap-2 py-0.5 px-1 overflow-x-auto no-scrollbar scroll-smooth max-w-[34vw] sm:max-w-[42vw]">
+            <div id="chipScroller" class="no-scrollbar scroll-smooth">
                 <button class="chip-btn chip-1k shrink-0" data-val="1000">1K</button>
                 <button class="chip-btn chip-1k shrink-0" data-val="2000">2K</button>
                 <button class="chip-btn chip-5k shrink-0" data-val="5000">5K</button>
@@ -976,11 +1045,11 @@
             </button>
         </div>
 
-        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-            <button id="btnRebet" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-amber-400/70 text-amber-300 font-bold text-xs flex items-center justify-center transition active:scale-95" title="Đặt lại như ván trước">
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0 flex-nowrap">
+            <button id="btnRebet" class="ctl-pill" title="Đặt lại như ván trước">
                 🔄
             </button>
-            <button id="btnDouble" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-amber-400 to-amber-600 hover:brightness-110 border border-yellow-100 text-slate-950 font-display font-extrabold text-xs shadow-lg transition active:scale-95" title="Nhân đôi tiền cược hiện tại">
+            <button id="btnDouble" class="ctl-pill" style="min-width:56px" title="Nhân đôi tiền cược hiện tại">
                 X2
             </button>
             <button id="btnTopup" class="px-2 py-1.5 rounded-full bg-emerald-600/35 hover:bg-emerald-600/55 border border-emerald-400/70 text-emerald-300 font-display font-extrabold text-[10px] flex items-center justify-center transition active:scale-95 whitespace-nowrap" title="Mở cổng Nạp điểm mô phỏng">
@@ -1501,7 +1570,27 @@
             setTimeout(() => ringEl.classList.remove('avatar-secret-glint'), 520);
         }
 
+        function fitChipScroller() {
+            const sc = document.getElementById('chipScroller');
+            const bar = document.getElementById('chipBar');
+            const prev = document.getElementById('btnChipPrev');
+            const next = document.getElementById('btnChipNext');
+            if (!sc || !bar || !prev || !next) return;
+            const chips = sc.querySelectorAll('.chip-btn');
+            if (!chips.length) return;
+            const barCS = getComputedStyle(bar);
+            const gap = parseFloat(getComputedStyle(sc).columnGap) || 8;
+            const barGap = parseFloat(barCS.columnGap) || 4;
+            const padX = parseFloat(getComputedStyle(sc).paddingLeft) + parseFloat(getComputedStyle(sc).paddingRight);
+            const avail = bar.clientWidth - parseFloat(barCS.paddingLeft) - parseFloat(barCS.paddingRight)
+                          - prev.offsetWidth - next.offsetWidth - 2 * barGap;
+            const step = chips[0].offsetWidth + gap;
+            const n = Math.max(3, Math.min(chips.length, Math.floor((avail - padX + gap) / step)));
+            sc.style.width = (n * step - gap + padX) + 'px';
+        }
+
         function fitBoardToScreen() {
+            fitChipScroller();
             const viewport = document.getElementById('boardViewport');
             const board = document.getElementById('sicboBoard');
             if (!viewport || !board) return;
@@ -1515,7 +1604,7 @@
             if (boardW > 0 && boardH > 0 && availW > 0 && availH > 0) {
                 const scaleX = availW / boardW;
                 const scaleY = availH / boardH;
-                const scale = Math.min(scaleX, scaleY, 1.45);
+                const scale = Math.min(scaleX, scaleY, 1.6);
                 board.style.transform = `scale(${scale.toFixed(4)})`;
             }
         }
@@ -1588,8 +1677,8 @@
                 cell.dataset.bet = `SUM_${s}`;
                 cell.dataset.odds = SUM_ODDS[s];
                 cell.innerHTML = `
-                    <span class="font-display text-base sm:text-lg font-extrabold text-white leading-none">${s}</span>
-                    <span class="text-[10px] text-amber-300 font-semibold mt-0.5">1:${SUM_ODDS[s]}</span>
+                    <span class="sum-num">${s}</span>
+                    <span class="sum-odds">1:${SUM_ODDS[s]}</span>
                 `;
                 sumRow.appendChild(cell);
             }
@@ -1597,17 +1686,17 @@
             const pairRow = document.getElementById('pairRow');
             pairRow.innerHTML = '';
             const leftRatio = document.createElement('div');
-            leftRatio.className = 'rounded-lg bg-teal-950/75 border border-amber-500/30 flex items-center justify-center font-display text-[10px] font-extrabold text-amber-300';
+            leftRatio.className = 'ratio-cell';
             leftRatio.textContent = '1:7';
             pairRow.appendChild(leftRatio);
 
             PAIRS.forEach(([a, b]) => {
                 const cell = document.createElement('div');
-                cell.className = 'bet-cell py-1';
+                cell.className = 'bet-cell pair-cell';
                 cell.dataset.bet = `PAIR_${a}_${b}`;
                 cell.dataset.odds = 7;
                 cell.innerHTML = `
-                    <div class="flex flex-col gap-0.5 scale-90">
+                    <div class="dice-col">
                         ${createDiceHTML(a)}
                         ${createDiceHTML(b)}
                     </div>
@@ -1616,7 +1705,7 @@
             });
 
             const rightRatio = document.createElement('div');
-            rightRatio.className = 'rounded-lg bg-teal-950/75 border border-amber-500/30 flex items-center justify-center font-display text-[10px] font-extrabold text-amber-300';
+            rightRatio.className = 'ratio-cell';
             rightRatio.textContent = '1:7';
             pairRow.appendChild(rightRatio);
 
@@ -1624,10 +1713,10 @@
             singleRow.innerHTML = '';
             for (let i = 1; i <= 6; i++) {
                 const cell = document.createElement('div');
-                cell.className = 'bet-cell flex-row gap-2 px-2';
+                cell.className = 'bet-cell single-cell';
                 cell.dataset.bet = `SINGLE_${i}`;
                 cell.innerHTML = `
-                    <span class="font-display text-sm sm:text-base font-extrabold text-amber-200">${SINGLE_NAMES[i - 1]}</span>
+                    <span class="single-name">${SINGLE_NAMES[i - 1]}</span>
                     ${createDiceHTML(i)}
                 `;
                 singleRow.appendChild(cell);
@@ -1787,13 +1876,35 @@
                 });
             });
 
+            const btnCopyMd5 = document.getElementById('btnCopyMd5');
+            if (btnCopyMd5) {
+                btnCopyMd5.addEventListener('click', () => {
+                    const text = (document.getElementById('sessionMd5') || {}).textContent || '';
+                    const done = () => {
+                        btnCopyMd5.textContent = 'ĐÃ CHÉP';
+                        setTimeout(() => { btnCopyMd5.textContent = 'COPY'; }, 1100);
+                    };
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text).then(done).catch(done);
+                    } else {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        try { document.execCommand('copy'); } catch (e) {}
+                        ta.remove();
+                        done();
+                    }
+                });
+            }
+
             const chipScroller = document.getElementById('chipScroller');
             document.getElementById('btnChipPrev').addEventListener('click', () => {
-                chipScroller.scrollBy({ left: -140, behavior: 'smooth' });
+                chipScroller.scrollBy({ left: -Math.max(80, chipScroller.clientWidth - 16), behavior: 'smooth' });
                 SoundFX.chip();
             });
             document.getElementById('btnChipNext').addEventListener('click', () => {
-                chipScroller.scrollBy({ left: 140, behavior: 'smooth' });
+                chipScroller.scrollBy({ left: Math.max(80, chipScroller.clientWidth - 16), behavior: 'smooth' });
                 SoundFX.chip();
             });
 
@@ -2301,18 +2412,6 @@
                 poolTag.textContent = formatPoolCompact(totalPool);
             } else if (poolTag) {
                 poolTag.remove();
-            }
-
-            // Chỉ 1 đồng phỉnh mini (11px) sát góc dưới phải, không bao giờ đè lên số hay xúc xắc giữa ô
-            let miniChip = cell.querySelector('.board-chip-scatter');
-            if (botAmt > 0) {
-                if (!miniChip) {
-                    miniChip = document.createElement('div');
-                    cell.appendChild(miniChip);
-                }
-                miniChip.className = `board-chip-scatter ${getChipColorClass(botAmt)}`;
-            } else if (miniChip) {
-                miniChip.remove();
             }
 
             let badge = cell.querySelector('.user-bet-badge');
