@@ -2726,15 +2726,16 @@
             const bowl = document.getElementById('squeezeBowl');
             const plateInner = document.getElementById('squeezePlateInner');
 
-            const spots = [
-                { top: '20%', left: '24%', rot: -14 },
-                { top: '22%', right: '22%', rot: 16 },
-                { bottom: '20%', left: '36%', rot: -6 }
-            ];
-
+            // Xếp 3 viên theo hình tam giác đều quanh tâm đĩa -> luôn cách nhau, không dính liền.
+            // Dùng % theo kích thước đĩa nên tự co giãn ở cả màn dọc lẫn màn ngang.
+            const RADIUS_PCT = 27;                       // khoảng cách từ tâm tới mỗi viên (% bề rộng đĩa)
+            const baseAngle = Math.random() * 360;       // xoay ngẫu nhiên cả cụm mỗi ván
             plateInner.innerHTML = [d1, d2, d3].map((val, i) => {
-                const sp = spots[i];
-                const posStyle = `top:${sp.top || 'auto'};bottom:${sp.bottom || 'auto'};left:${sp.left || 'auto'};right:${sp.right || 'auto'};transform:rotate(${sp.rot}deg);`;
+                const ang = (baseAngle + i * 120 + (Math.random() * 14 - 7)) * Math.PI / 180;
+                const x = 50 + RADIUS_PCT * Math.cos(ang);
+                const y = 50 + RADIUS_PCT * Math.sin(ang);
+                const rot = Math.floor(Math.random() * 40) - 20;
+                const posStyle = `left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;transform:translate(-50%,-50%) rotate(${rot}deg);`;
                 return `<div class="squeeze-dice-3d" style="${posStyle}">${createSqueezeDice3D(val)}</div>`;
             }).join('');
 
