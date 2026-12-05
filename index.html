@@ -825,6 +825,14 @@
 .wf-a{font:800 var(--fs) 'Chakra Petch',sans-serif;color:#fff;text-shadow:0 0 22px var(--c2),0 3px 0 #0007;line-height:1.1}.wf-s{font-size:11px;color:#cbd5e1;margin-top:3px}
 #boardViewport.shake{animation:shk .7s}@keyframes shk{10%,50%,90%{transform:translate(var(--sk,5px),calc(var(--sk,5px)*-.6))}30%,70%{transform:translate(calc(var(--sk,5px)*-1),var(--sk,5px))}100%{transform:none}}
 .bet-cell.winner{box-shadow:0 0 18px #fbbf24,inset 0 0 14px #fde04788}
+
+/* Chặn bôi xanh / copy khi đè giữ trên di động */
+html,body,*{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
+*::selection{background:transparent!important;color:inherit}
+input,textarea,select{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
+input::selection,textarea::selection{background:#3b82f666!important}
+img,svg,canvas{-webkit-user-drag:none;user-drag:none}
+body{-webkit-text-size-adjust:100%;touch-action:manipulation}
     </style>
 </head>
 <body class="justify-between p-1 sm:p-2">
@@ -3000,6 +3008,9 @@
             }
         }, 1000);
 
+        document.addEventListener('contextmenu', e => { if (!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) e.preventDefault(); });
+        document.addEventListener('selectstart', e => { if (!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) e.preventDefault(); });
+        document.addEventListener('dragstart', e => e.preventDefault());
         window.addEventListener('resize', fitBoardToScreen);
         window.addEventListener('orientationchange', () => setTimeout(fitBoardToScreen, 120));
 
