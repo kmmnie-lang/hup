@@ -743,6 +743,88 @@
             .ctl-pill { height: 30px; min-width: 30px; padding: 0 9px; font-size: 12px; border-radius: 10px; }
             .chip-bar { padding: 0 5px; }
         }
+
+/* ===== LỊCH SỬ CẦU ===== */
+.bpill{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 10px 5px;border-radius:20px;background:linear-gradient(#0c2742,#071a2e);border:1.5px solid #c9a24a99;box-shadow:inset 0 1px 0 #fff2,0 2px 8px #0008;cursor:pointer;transition:.2s;min-width:0;flex-shrink:1}
+.bpill:hover{border-color:#fde68a;transform:translateY(-1px)}
+.bleg,.st-sub .leg{display:flex;gap:12px;font-size:9px;font-weight:700;color:#e2e8f0}
+.bleg span,.st-sub .leg span{display:flex;align-items:center;gap:4px}
+.bleg .bead,.leg .bead{width:8px;height:8px;box-shadow:none}
+.brow{display:flex;gap:4px;padding:3px 6px;border-radius:14px;background:#050f1d;border:1px solid #ffffff12;width:var(--bw,236px);max-width:100%;overflow:hidden;justify-content:flex-end}
+.bead{display:inline-block;width:var(--bs,16px);height:var(--bs,16px);border-radius:50%;flex-shrink:0;box-shadow:inset 0 -2px 3px #0006,inset 0 2px 2px #fff6,0 1px 2px #000a}
+.b-TAI{background:radial-gradient(circle at 35% 30%,#ff7a73,#e0282e 55%,#8f1016)}
+.b-XIU{background:radial-gradient(circle at 35% 30%,#7aa2ff,#2a5bd7 55%,#142d7a)}
+.b-BAO{background:radial-gradient(circle at 35% 30%,#ffe58a,#d9a521 55%,#7a5410)}
+.bead.last{box-shadow:0 0 0 2px #fcd34d,0 0 10px #fbbf24;animation:bl 1.4s ease-in-out infinite}
+@keyframes bl{50%{box-shadow:0 0 0 2px #fff3a0,0 0 16px #fbbf24}}
+.lastbox{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 8px 4px;border-radius:12px;background:linear-gradient(#0c2742,#071a2e);border:1.5px solid #c9a24a99;flex-shrink:0}
+.lb-t{font:800 11px 'Chakra Petch',sans-serif;color:#fff;white-space:nowrap}
+@media (max-height:520px){.brow{--bw:190px;--bs:13px}.bleg{font-size:8px}}
+/* ===== BẢNG THỐNG KÊ ===== */
+#stWrap{animation:stPop .4s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes stPop{from{opacity:0;transform:translateY(24px)}}
+@keyframes stIn{from{opacity:0;transform:translateX(var(--dx,0))}to{opacity:1;transform:none}}
+#stFrame{width:760px;height:450px;position:relative;border-radius:22px;padding:6px;transform-origin:center;background:linear-gradient(135deg,#f6d77a,#a8741a 45%,#f2cf6b 70%,#7a5210);box-shadow:0 20px 80px #000d,0 0 40px #f59e0b55}
+.st-card{position:absolute;inset:6px;border-radius:17px;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#12303a,#071318 70%,#03080b);box-shadow:inset 0 0 40px #000}
+.st-title{position:absolute;top:6px;left:50%;transform:translateX(-50%);padding:5px 64px 7px;font:800 22px 'Chakra Petch',sans-serif;letter-spacing:.08em;color:#f6d77a;background:linear-gradient(#1a1208,#050403);border:2px solid #d4a72c;border-top:0;border-radius:0 0 26px 26px;text-shadow:0 2px 6px #000}
+.st-sub{position:absolute;top:50px;left:0;right:0;text-align:center}.st-sub .a{font-size:11px;color:#dfe8ee;letter-spacing:.08em}.st-sub .leg{justify-content:center;font-size:12px;gap:22px;margin-top:2px}.st-sub .leg .bead{width:11px;height:11px}
+#stLast{font:800 26px/1.15 'Chakra Petch',sans-serif}
+#stBody{position:absolute;left:54px;right:54px;top:134px}
+#stDots{position:absolute;bottom:7px;left:0;right:0;display:flex;justify-content:center;gap:6px}#stDots i{width:7px;height:7px;border-radius:9px;background:#ffffff33;transition:.3s}#stDots i.on{width:20px;background:#fbbf24}
+.st-x{position:absolute;top:-8px;right:-8px;width:40px;height:40px;border-radius:12px;border:3px solid #f6d77a;background:linear-gradient(#ff6a5a,#b91c1c);color:#fff;font:800 18px sans-serif;box-shadow:0 4px 10px #000a;z-index:3;transition:.15s}.st-x:hover{transform:scale(1.1) rotate(90deg)}
+.st-arr{position:absolute;top:58%;width:38px;height:56px;border:0;background:linear-gradient(135deg,#fde68a,#d4a72c 55%,#92650f);z-index:2;transition:.2s}
+.st-arr.l{left:14px;clip-path:polygon(100% 0,0 50%,100% 100%);animation:nudgeL 1.2s ease-in-out infinite}.st-arr.r{right:14px;clip-path:polygon(0 0,100% 50%,0 100%);animation:nudgeR 1.2s ease-in-out infinite}
+@keyframes nudgeL{50%{transform:translateX(-5px)}}@keyframes nudgeR{50%{transform:translateX(5px)}}
+/* ===== BÁT NẶN ===== */
+#squeezeOverlay{background:radial-gradient(circle at 50% 50%,#0b2c3ecc,#000000f2)!important;backdrop-filter:blur(8px)}
+#squeezeOverlay:not(.hidden){animation:fadeIn .35s ease}@keyframes fadeIn{from{opacity:0}}
+.squeeze-stage{animation:stagePop .55s cubic-bezier(.2,1.3,.4,1)}@keyframes stagePop{from{opacity:0;transform:scale(.6) translateY(40px)}}
+.squeeze-plate{background:radial-gradient(circle at 35% 28%,#fff,#eef2f7 45%,#b9c3d0 80%,#6b7686)!important;border:5px solid #e6c15a!important;box-shadow:0 30px 70px #000e,0 0 0 3px #6b4a12,0 0 70px #f59e0b40,inset 0 6px 14px #fff,inset 0 -10px 20px #0004!important}
+.squeeze-plate-inner{background:radial-gradient(circle at 50% 40%,#0f6b57,#08402f 60%,#04241b)!important;border:3px solid #c9a227!important;box-shadow:inset 0 12px 26px #000c!important}
+.squeeze-bowl{background:radial-gradient(circle at 34% 26%,#ff9a8a 0,#d62839 22%,#8a1020 55%,#3a0510 100%)!important;border:5px solid #f4d36a!important;box-shadow:0 28px 44px #000c,0 0 0 2px #7a5412,inset 0 8px 16px #fff5,inset 0 -14px 26px #0008!important;transition:filter .2s}
+.squeeze-bowl:active{filter:brightness(1.08)}
+.squeeze-bowl::before{border:2px solid #f4d36a66!important}
+.squeeze-bowl::after{content:'';position:absolute;left:17%;top:11%;width:36%;height:20%;border-radius:50%;background:radial-gradient(#fffa,#fff0 70%);transform:rotate(-24deg);pointer-events:none}
+.squeeze-bowl-knob::after{content:none!important}
+.squeeze-bowl-knob{width:54px!important;height:54px!important}
+.shaker-dome{background:radial-gradient(circle at 34% 26%,#ff9a8a,#d62839 25%,#8a1020 60%,#3a0510)!important;border-color:#f4d36a!important}
+/* ===== THÔNG BÁO ===== */
+.nb-card{--ac:#38bdf8;position:relative;display:flex;align-items:center;gap:12px;padding:11px 22px 14px 14px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#0b1a2cf2,#15324ef2);border:1px solid var(--ac);box-shadow:0 14px 40px #000a,0 0 28px color-mix(in srgb,var(--ac) 45%,transparent);backdrop-filter:blur(10px);opacity:0}
+.nb-card.in{animation:nbIn .5s cubic-bezier(.2,1.4,.4,1) both}.nb-card.out{animation:nbOut .35s ease-in both}
+@keyframes nbIn{0%{opacity:0;transform:translateY(18px) scale(.85)}100%{opacity:1;transform:none}}@keyframes nbOut{to{opacity:0;transform:translateY(-14px) scale(.94)}}
+.nb-card.err{--ac:#f43f5e}.nb-card.warn{--ac:#f59e0b}.nb-card.start{--ac:#10b981}.nb-card.win{--ac:#fde047}.nb-card.result{--ac:#a78bfa}
+.nb-ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--ac) 25%,#0b1a2c);border:1px solid var(--ac)}
+.nb-t{font:800 20px 'Chakra Petch',sans-serif;letter-spacing:.06em;color:#fff;text-transform:uppercase;line-height:1.1}.nb-s{font-size:11px;font-weight:600;color:#b9c8d6;margin-top:2px}
+.nb-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--ac);transform-origin:left}.nb-card.in .nb-bar{animation:nbBar var(--d,1.6s) linear both}@keyframes nbBar{to{transform:scaleX(0)}}
+#txToastContainer{top:68px!important}
+.tt{--ac:#10b981;position:relative;display:flex;align-items:center;gap:10px;padding:10px 14px 12px 10px;border-radius:16px;overflow:hidden;pointer-events:auto;cursor:pointer;background:linear-gradient(135deg,#0b1a2cf2,#14304af2);border:1px solid var(--ac);box-shadow:0 10px 30px #000a;backdrop-filter:blur(8px);animation:ttIn .5s cubic-bezier(.2,1.3,.4,1) both}
+.tt.amber{--ac:#f59e0b}.tt.rose{--ac:#f43f5e}.tt.out{animation:ttOut .32s ease-in both}
+@keyframes ttIn{from{opacity:0;transform:translateX(60px) scale(.9)}}@keyframes ttOut{to{opacity:0;transform:translateX(60px)}}
+.tt-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 14px sans-serif;color:#06121f;background:var(--ac);flex-shrink:0}
+.tt-t{font:800 12px 'Chakra Petch',sans-serif;color:#fff}.tt-d{font-size:11px;color:#b9c8d6;margin-top:1px}
+.tt-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--ac);transform-origin:left;animation:nbBar 3.4s linear both}
+#walletModal>div,#withdrawReceiptModal>div,#rulesModal>div{animation:stPop .4s cubic-bezier(.2,1.3,.4,1) both}
+#withdrawInlineNotice{animation:stPop .35s ease both}
+#withdrawReceiptModal .text-3xl{display:inline-block;animation:wfIn .7s cubic-bezier(.2,1.6,.4,1) both}
+/* ===== HIỆU ỨNG TRÚNG THƯỞNG ===== */
+#fxCv{position:fixed;inset:0;width:100vw;height:100vh;z-index:71;pointer-events:none}
+#winFx{position:fixed;inset:0;z-index:72;display:flex;align-items:center;justify-content:center;pointer-events:none;--c1:#fde047;--c2:#f59e0b;--fs:34px}
+#winFx.hidden{display:none}
+#winFx.t0{--c1:#6ee7b7;--c2:#10b981;--fs:26px;align-items:flex-start;padding-top:11vh}#winFx.t1{--fs:34px;align-items:flex-start;padding-top:9vh}
+#winFx.t2{--c1:#fdba74;--c2:#ea580c;--fs:46px}#winFx.t3{--c1:#f5d0fe;--c2:#c026d3;--fs:58px}#winFx.t4{--c1:#fff7ad;--c2:#ff9d00;--fs:72px}
+.wf-rays{position:absolute;width:150vmax;height:150vmax;opacity:0;transition:opacity .5s;background:repeating-conic-gradient(var(--c1) 0 6deg,transparent 6deg 20deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%);animation:wfSpin 16s linear infinite}
+#winFx.t2 .wf-rays{opacity:.25}#winFx.t3 .wf-rays{opacity:.4}#winFx.t4 .wf-rays{opacity:.6}#winFx.out .wf-rays{opacity:0}
+@keyframes wfSpin{to{transform:rotate(360deg)}}
+.wf-ring{position:absolute;width:200px;height:200px;border-radius:50%;border:4px solid var(--c1);opacity:0;animation:wfRing 1.2s ease-out 3}
+#winFx.t0 .wf-ring,#winFx.t1 .wf-ring{display:none}@keyframes wfRing{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(6)}}
+#winFx.t3::before,#winFx.t4::before{content:'';position:absolute;inset:0;background:radial-gradient(circle,#fff,transparent 70%);animation:wfFlash .8s ease-out both}@keyframes wfFlash{from{opacity:.85}to{opacity:0}}
+.wf-card{position:relative;text-align:center;padding:12px 36px 14px;border-radius:26px;background:linear-gradient(160deg,#0b1626f0,#1b2745f0);border:2px solid var(--c1);box-shadow:0 0 36px var(--c2),0 20px 60px #000a;animation:wfIn .6s cubic-bezier(.2,1.5,.4,1) both,wfPulse .9s .6s ease-in-out infinite alternate}
+#winFx.out .wf-card{animation:wfOut .5s ease-in both}
+@keyframes wfIn{0%{opacity:0;transform:scale(.3) rotate(-5deg)}100%{opacity:1;transform:none}}@keyframes wfPulse{to{transform:scale(1.04)}}@keyframes wfOut{to{opacity:0;transform:scale(.8) translateY(-30px)}}
+.wf-t{font:800 calc(var(--fs)*.5) 'Chakra Petch',sans-serif;letter-spacing:.14em;background:linear-gradient(var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wf-a{font:800 var(--fs) 'Chakra Petch',sans-serif;color:#fff;text-shadow:0 0 22px var(--c2),0 3px 0 #0007;line-height:1.1}.wf-s{font-size:11px;color:#cbd5e1;margin-top:3px}
+#boardViewport.shake{animation:shk .7s}@keyframes shk{10%,50%,90%{transform:translate(var(--sk,5px),calc(var(--sk,5px)*-.6))}30%,70%{transform:translate(calc(var(--sk,5px)*-1),var(--sk,5px))}100%{transform:none}}
+.bet-cell.winner{box-shadow:0 0 18px #fbbf24,inset 0 0 14px #fde04788}
     </style>
 </head>
 <body class="justify-between p-1 sm:p-2">
@@ -764,27 +846,9 @@
                 ?
             </button>
 
-            <div class="flex items-center gap-1.5 bg-teal-950/85 border border-amber-500/50 px-2 py-0.5 rounded-xl shrink-0">
-                <div id="lastDiceContainer" class="flex items-center gap-0.5"></div>
-                <div class="text-[10px] sm:text-xs font-display font-extrabold pl-1.5 border-l border-amber-500/35 whitespace-nowrap">
-                    <span id="lastSumText" class="text-amber-300">9</span>
-                    <span class="text-slate-500 mx-0.5">/</span>
-                    <span id="lastTypeText" class="text-sky-400">XỈU</span>
-                </div>
-            </div>
+            <div class="lastbox"><div class="lb-t"><span id="lastSumText">8</span> / <span id="lastTypeText">XỈU</span></div><div id="lastDiceContainer" class="flex items-center gap-1"></div></div>
 
-            <div id="beadRoadBox" class="flex items-center gap-1.5 bg-slate-950/85 border border-amber-500/40 px-2 py-0.5 rounded-full min-w-0 cursor-pointer hover:border-amber-400 transition" title="Bấm để xem thống kê cầu & lịch sử chi tiết">
-                <div id="beadRoad" class="flex items-center gap-1 py-0.5 px-0.5 overflow-x-auto max-w-[110px] sm:max-w-[165px] lg:max-w-[240px] no-scrollbar"></div>
-                <div class="hidden lg:flex items-center gap-1.5 text-[9px] font-bold pl-1.5 border-l border-slate-700 whitespace-nowrap shrink-0">
-                    <span class="flex items-center gap-1 text-rose-400"><i class="w-1.5 h-1.5 rounded-full bg-rose-500 inline-block"></i>TÀI(<span id="countTai">0</span>)</span>
-                    <span class="flex items-center gap-1 text-sky-400"><i class="w-1.5 h-1.5 rounded-full bg-sky-500 inline-block"></i>XỈU(<span id="countXiu">0</span>)</span>
-                    <span class="flex items-center gap-1 text-amber-400"><i class="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block"></i>BÃO(<span id="countBao">0</span>)</span>
-                </div>
-            </div>
-
-            <button id="btnHistoryModal" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-slate-900/80 border border-amber-500/60 text-amber-300 flex items-center justify-center text-[11px] hover:brightness-125 transition shrink-0" title="Lịch sử phiên & Thống kê cầu">
-                📊
-            </button>
+            <div id="beadRoadBox" class="bpill" title="Thống kê cầu"><div class="bleg"><span><i class="bead b-TAI"></i>TÀI</span><span><i class="bead b-XIU"></i>XỈU</span><span><i class="bead b-BAO"></i>BÃO</span></div><div id="beadRoad" class="brow"></div></div>
         </div>
 
         <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
@@ -940,40 +1004,10 @@
 
         <div id="rightPlayers" class="side-players-col flex flex-col justify-around h-full gap-1 w-20 sm:w-24 shrink-0"></div>
 
-        <!-- BANNER THÔNG BÁO GIỮA BÀN -->
-        <div id="centerBanner" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 pointer-events-none">
-            <div class="banner-toast px-8 py-3 rounded-2xl bg-gradient-to-r from-amber-600 via-yellow-500 to-amber-600 border-2 border-white shadow-[0_0_40px_rgba(245,158,11,0.9)] text-center">
-                <div id="bannerTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-wider uppercase">BẮT ĐẦU CƯỢC</div>
-                <div id="bannerSub" class="text-xs font-bold text-slate-900">Mời bạn chọn cửa đặt</div>
-            </div>
-        </div>
-
-        <!-- OVERLAY CHẾ ĐỘ TỰ NẶN BÁT -->
-        <div id="squeezeOverlay" class="hidden fixed inset-0 bg-black/80 z-50 flex flex-col items-center justify-center p-2 backdrop-blur-md">
-            <div class="text-center mb-1.5 sm:mb-2">
-                <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 font-display text-sm sm:text-xl font-extrabold tracking-wide shadow">
-                    <span>🖐️</span>
-                    <span>NẶN BÁT XÚC XẮC</span>
-                </div>
-                <div class="text-[11px] sm:text-xs text-slate-300 mt-1">
-                    Chạm & kéo nắp bát để hé xem từng góc • Tự mở sau <span id="squeezeAutoCountdown" class="text-amber-400 font-display font-extrabold">12</span>s
-                </div>
-            </div>
-
-            <div class="squeeze-stage">
-                <div class="squeeze-plate">
-                    <div id="squeezePlateInner" class="squeeze-plate-inner"></div>
-                </div>
-                <div id="squeezeBowl" class="squeeze-bowl" title="Giữ và kéo sang bên để nặn bát">
-                    <div class="squeeze-bowl-knob"></div>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-2.5 mt-2 sm:mt-3">
-                <button id="btnRevealNow" class="px-6 py-2 rounded-full bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 hover:brightness-110 text-slate-950 font-display font-extrabold text-xs sm:text-sm border border-yellow-100 shadow-[0_0_20px_rgba(245,158,11,0.6)] active:scale-95 transition">
-                    ⚡ MỞ BÁT NGAY
-                </button>
-            </div>
+        <div id="centerBanner" class="hidden fixed left-1/2 -translate-x-1/2 z-40 pointer-events-none" style="top:26%"><div id="nbCard" class="nb-card"><div id="nbIcon" class="nb-ic"></div><div><div id="bannerTitle" class="nb-t"></div><div id="bannerSub" class="nb-s"></div></div><i class="nb-bar"></i></div></div>
+        <div id="squeezeOverlay" class="hidden fixed inset-0 z-50 flex items-center justify-center">
+            <div class="squeeze-stage"><div class="squeeze-plate"><div id="squeezePlateInner" class="squeeze-plate-inner"></div></div><div id="squeezeBowl" class="squeeze-bowl"><div class="squeeze-bowl-knob"></div></div></div>
+            <span id="squeezeAutoCountdown" hidden></span><button id="btnRevealNow" hidden></button>
         </div>
     </main>
 
@@ -1046,12 +1080,6 @@
         </div>
 
         <div class="flex items-center gap-1 sm:gap-1.5 shrink-0 flex-nowrap">
-            <button id="btnRebet" class="ctl-pill" title="Đặt lại như ván trước">
-                🔄
-            </button>
-            <button id="btnDouble" class="ctl-pill" style="min-width:56px" title="Nhân đôi tiền cược hiện tại">
-                X2
-            </button>
             <button id="btnTopup" class="px-2 py-1.5 rounded-full bg-emerald-600/35 hover:bg-emerald-600/55 border border-emerald-400/70 text-emerald-300 font-display font-extrabold text-[10px] flex items-center justify-center transition active:scale-95 whitespace-nowrap" title="Mở cổng Nạp điểm mô phỏng">
                 + NẠP
             </button>
@@ -1340,33 +1368,9 @@
         </div>
     </div>
 
-    <!-- MODAL LỊCH SỬ PHIÊN & BẢNG SOI CẦU -->
-    <div id="historyModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-3 backdrop-blur-sm">
-        <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl max-w-xl w-full p-4 text-xs space-y-2.5 shadow-2xl max-h-[88dvh] flex flex-col">
-            <div class="flex items-center justify-between border-b border-slate-700 pb-2 shrink-0">
-                <h3 class="font-display text-base sm:text-lg font-bold text-amber-400">📊 SOI CẦU & LỊCH SỬ PHIÊN</h3>
-                <button id="closeHistoryModal" class="text-slate-400 hover:text-white text-xl font-bold leading-none">&times;</button>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2 text-center shrink-0">
-                <div class="bg-rose-950/60 border border-rose-500/40 rounded-xl py-1.5">
-                    <div class="text-[10px] text-rose-300 font-bold">TÀI (11-17)</div>
-                    <div id="modalStatTai" class="font-display text-base font-extrabold text-rose-400">0</div>
-                </div>
-                <div class="bg-sky-950/60 border border-sky-500/40 rounded-xl py-1.5">
-                    <div class="text-[10px] text-sky-300 font-bold">XỈU (4-10)</div>
-                    <div id="modalStatXiu" class="font-display text-base font-extrabold text-sky-400">0</div>
-                </div>
-                <div class="bg-amber-950/60 border border-amber-500/40 rounded-xl py-1.5">
-                    <div class="text-[10px] text-amber-300 font-bold">BÃO (TRIPLE)</div>
-                    <div id="modalStatBao" class="font-display text-base font-extrabold text-amber-400">0</div>
-                </div>
-            </div>
-
-            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider shrink-0">Diễn biến các phiên gần nhất:</div>
-            <div id="historyDetailList" class="flex-1 overflow-y-auto space-y-1.5 pr-1"></div>
-        </div>
-    </div>
+    <div id="statModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm"><div id="stWrap"><div id="stFrame"><button id="stClose" class="st-x">✕</button><div class="st-card"><div class="st-sub"><div class="a">PHIÊN GẦN NHẤT: <b id="stSid"></b></div><div id="stLast"></div><div class="leg"><span><i class="bead b-TAI"></i>TÀI</span><span><i class="bead b-XIU"></i>XỈU</span><span><i class="bead b-BAO"></i>BÃO</span></div></div><div id="stBody"></div><div id="stDots"></div></div><div class="st-title">THỐNG KÊ</div><button id="stPrev" class="st-arr l"></button><button id="stNext" class="st-arr r"></button></div></div></div>
+    <div id="winFx" class="hidden"><div class="wf-rays"></div><div class="wf-ring"></div><div class="wf-ring" style="animation-delay:.25s"></div><div class="wf-card"><div class="wf-t" id="wfT"></div><div class="wf-a" id="wfA"></div><div class="wf-s" id="wfS"></div></div></div>
+    <canvas id="fxCv"></canvas>
 
     <script>
         const SoundFX = {
@@ -1449,7 +1453,7 @@
         ];
 
         const state = {
-            sessionId: 3567641,
+            sessionId: 3674156,
             phase: 'BETTING',
             timeLeft: 25,
             balance: 10000000,
@@ -1482,6 +1486,16 @@
                 { dice: [6, 2, 1], sum: 9, type: 'XIU' }
             ]
         };
+
+        const $ = id => document.getElementById(id);
+        (function seed() {
+            const h = [];
+            for (let i = 0; i < 120; i++) {
+                const d = [0, 0, 0].map(() => 1 + Math.floor(Math.random() * 6)), t = d[0] + d[1] + d[2];
+                h.push({ dice: d, sum: t, type: (d[0] === d[1] && d[1] === d[2]) ? 'BAO' : (t >= 11 ? 'TAI' : 'XIU'), sid: state.sessionId - 119 + i });
+            }
+            state.history = h;
+        })();
 
         function generateRiggedOrRandomDice(forcedType) {
             if (forcedType === 'BAO') {
@@ -1787,71 +1801,67 @@
         }
 
         function renderHistory() {
-            const beadRoad = document.getElementById('beadRoad');
-            const lastDiceEl = document.getElementById('lastDiceContainer');
-            const lastSumEl = document.getElementById('lastSumText');
-            const lastTypeEl = document.getElementById('lastTypeText');
-
-            const latest = state.history[state.history.length - 1];
-            lastDiceEl.innerHTML = latest.dice.map(d => createDiceHTML(d)).join('');
-            lastSumEl.textContent = latest.sum;
-            lastTypeEl.textContent = latest.type === 'TAI' ? 'TÀI' : (latest.type === 'XIU' ? 'XỈU' : 'BÃO');
-            lastTypeEl.className = latest.type === 'TAI' ? 'text-rose-400' : (latest.type === 'XIU' ? 'text-sky-400' : 'text-amber-400');
-
-            let tai = 0, xiu = 0, bao = 0;
-            beadRoad.innerHTML = '';
-
-            state.history.slice(-14).forEach((item, idx, arr) => {
-                if (item.type === 'TAI') tai++;
-                else if (item.type === 'XIU') xiu++;
-                else bao++;
-
-                const dot = document.createElement('div');
-                const typeClass = item.type === 'TAI' ? 'bead-tai' : (item.type === 'XIU' ? 'bead-xiu' : 'bead-bao');
-                const latestClass = idx === arr.length - 1 ? 'bead-latest' : 'opacity-90';
-                dot.className = `bead-dot w-3.5 h-3.5 sm:w-4 sm:h-4 text-[8px] sm:text-[9px] ${typeClass} ${latestClass}`;
-                dot.title = `Tổng ${item.sum} (${item.dice.join('-')})`;
-                dot.textContent = item.sum;
-                beadRoad.appendChild(dot);
-            });
-
-            document.getElementById('countTai').textContent = tai;
-            document.getElementById('countXiu').textContent = xiu;
-            document.getElementById('countBao').textContent = bao;
+            const L = state.history, h = L[L.length - 1];
+            $('lastDiceContainer').innerHTML = h.dice.map(d => createDiceHTML(d)).join('');
+            $('lastSumText').textContent = h.sum;
+            const T = { TAI: ['TÀI', 'text-rose-400'], XIU: ['XỈU', 'text-sky-400'], BAO: ['BÃO', 'text-amber-400'] }[h.type];
+            $('lastTypeText').textContent = T[0]; $('lastTypeText').className = T[1];
+            $('beadRoad').innerHTML = L.slice(-12).map((x, i, a) => `<i class="bead b-${x.type}${i === a.length - 1 ? ' last' : ''}"></i>`).join('');
         }
 
-        function openHistoryModal() {
-            const modal = document.getElementById('historyModal');
-            const listEl = document.getElementById('historyDetailList');
-            let tai = 0, xiu = 0, bao = 0;
-            state.history.forEach(h => {
-                if (h.type === 'TAI') tai++;
-                else if (h.type === 'XIU') xiu++;
-                else bao++;
+        let stPage = 0;
+        const SC = { TAI: '#e0282e', XIU: '#2a5bd7', BAO: '#c9961a' };
+        function stFit() { $('stFrame').style.transform = `scale(${Math.min(innerWidth * 0.96 / 760, innerHeight * 0.94 / 450, 1.4)})`; }
+        function openHistoryModal() { stPage = 0; $('statModal').classList.remove('hidden'); stFit(); stRender(0); }
+        function stDot(x, y, r, h, ring) {
+            return `<circle cx="${x}" cy="${y}" r="${r}" fill="${SC[h.type]}" stroke="${ring ? '#fff' : '#ffffff55'}" stroke-width="${ring ? 2 : 1}"/><text x="${x}" y="${y}" dy=".36em" text-anchor="middle" font-size="${r > 7 ? 9.5 : 8}" font-weight="700" fill="#fff">${h.sum}</text>`;
+        }
+        function stRender(dir) {
+            const H = state.history, l = H[H.length - 1], nm = { TAI: 'TÀI', XIU: 'XỈU', BAO: 'BÃO' };
+            $('stSid').textContent = '#' + l.sid;
+            const e = $('stLast'); e.textContent = `${nm[l.type]} (${l.dice.join('-')})`;
+            e.style.color = l.type === 'TAI' ? '#ff5b5b' : (l.type === 'XIU' ? '#3b82f6' : '#fbbf24');
+            const b = $('stBody'); b.style.animation = 'none'; b.style.setProperty('--dx', (dir * 40) + 'px');
+            b.innerHTML = stPage ? stPage2(H) : stPage1(H);
+            void b.offsetWidth; b.style.animation = 'stIn .35s ease both';
+            $('stPrev').style.visibility = stPage > 0 ? 'visible' : 'hidden';
+            $('stNext').style.visibility = stPage < 1 ? 'visible' : 'hidden';
+            $('stDots').innerHTML = [0, 1].map(i => `<i class="${i === stPage ? 'on' : ''}"></i>`).join('');
+        }
+        function stPage1(H) {
+            const g = {}; let c = -1, r = 0, last = null, mx = -1;
+            H.slice(-90).forEach(h => {
+                const sd = h.type === 'BAO' ? (last || 'TAI') : h.type;
+                if (c < 0 || sd !== last) { c = mx + 1; r = 0; } else if (r < 5 && !g[c + ',' + (r + 1)]) r++; else c++;
+                g[c + ',' + r] = h; mx = Math.max(mx, c); last = sd;
             });
-            document.getElementById('modalStatTai').textContent = tai;
-            document.getElementById('modalStatXiu').textContent = xiu;
-            document.getElementById('modalStatBao').textContent = bao;
-
-            listEl.innerHTML = [...state.history].reverse().map((item, idx) => {
-                const sessionNum = state.sessionId - idx - 1;
-                const badgeCls = item.type === 'TAI'
-                    ? 'bg-rose-500/20 text-rose-400 border-rose-500/40'
-                    : (item.type === 'XIU'
-                        ? 'bg-sky-500/20 text-sky-400 border-sky-500/40'
-                        : 'bg-amber-500/20 text-amber-300 border-amber-500/40');
-                const label = item.type === 'TAI' ? 'TÀI' : (item.type === 'XIU' ? 'XỈU' : 'BÃO');
-                return `
-                    <div class="flex items-center justify-between bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-1.5">
-                        <span class="font-mono text-[11px] text-slate-400">#${sessionNum}</span>
-                        <div class="flex items-center gap-1">${item.dice.map(d => createDiceHTML(d, false)).join('')}</div>
-                        <span class="font-display font-extrabold text-amber-300 text-xs">${item.sum} ĐIỂM</span>
-                        <span class="px-2 py-0.5 rounded-full border text-[10px] font-extrabold ${badgeCls}">${label}</span>
-                    </div>
-                `;
-            }).join('');
-
-            modal.classList.remove('hidden');
+            const off = Math.max(0, mx - 19);
+            let s = '<svg viewBox="0 0 640 262" class="w-full"><rect width="640" height="128" fill="#050505"/>';
+            for (let i = 0; i <= 20; i++) s += `<line x1="${i * 32}" x2="${i * 32}" y1="0" y2="128" stroke="#b8941f" stroke-width=".8"/>`;
+            for (let j = 0; j <= 6; j++) s += `<line x1="0" x2="640" y1="${j * 21 + 1}" y2="${j * 21 + 1}" stroke="#b8941f" stroke-width=".8"/>`;
+            for (const k in g) { const [a, bb] = k.split(',').map(Number); if (a - off < 0) continue; s += stDot((a - off) * 32 + 16, bb * 21 + 11.5, 8.5, g[k], false); }
+            const W = H.slice(-100).reverse(), rows = [[], [], [], [], []];
+            W.forEach((h, k) => rows[k % 5].push([(19 - Math.floor(k / 5)) * 32 + 16, 150 + (k % 5) * 22, h, k === 0]));
+            rows.forEach(rw => { s += `<polyline points="${rw.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="#cbd5e1" stroke-width="1"/>`; });
+            rows.forEach(rw => rw.forEach(p => { s += stDot(p[0], p[1], 8, p[2], p[3]); }));
+            s += '<circle cx="6" cy="150" r="3.5" fill="#aab"/><path d="M628 144l9 6-9 6z" fill="#e5e7eb"/></svg>';
+            return s;
+        }
+        function stPage2(H) {
+            const A = H.slice(-25), n = A.length, X = i => 36 + (i + 25 - n) * (594 / 24), gy = v => 10 + (18 - v) / 15 * 112, dy = v => 156 + (6 - v) / 5 * 112;
+            let s = '<svg viewBox="0 0 640 296" class="w-full">';
+            for (let v = 3; v <= 18; v += 3) s += `<line x1="32" x2="638" y1="${gy(v)}" y2="${gy(v)}" stroke="#4b5159"/><text x="24" y="${gy(v)}" dy=".35em" text-anchor="end" font-size="10" font-weight="700" fill="#e6b422">${v}</text>`;
+            for (let v = 1; v <= 6; v++) s += `<line x1="32" x2="638" y1="${dy(v)}" y2="${dy(v)}" stroke="#4b5159"/><text x="24" y="${dy(v)}" dy=".35em" text-anchor="end" font-size="10" font-weight="700" fill="#e6b422">${v}</text>`;
+            for (let i = 0; i < 25; i++) s += `<line x1="${X(i)}" x2="${X(i)}" y1="10" y2="122" stroke="#30353b"/><line x1="${X(i)}" x2="${X(i)}" y1="156" y2="268" stroke="#30353b"/>`;
+            s += `<polyline points="${A.map((h, i) => X(i) + ',' + gy(h.sum)).join(' ')}" fill="none" stroke="#d8b24a" stroke-width="1.2"/>`;
+            A.forEach((h, i) => { s += stDot(X(i), gy(h.sum), 8.5, h, i === n - 1); });
+            const C = ['#d4a72c', '#22c55e', '#22d3ee'];
+            C.forEach((col, j) => {
+                s += `<polyline points="${A.map((h, i) => X(i) + ',' + dy(h.dice[j])).join(' ')}" fill="none" stroke="${col}" stroke-width="1.2"/>`;
+                A.forEach((h, i) => { s += `<circle cx="${X(i)}" cy="${dy(h.dice[j])}" r="5.5" fill="${col}"/>`; });
+                s += `<circle cx="${200 + j * 120}" cy="286" r="6" fill="${col}"/><text x="${210 + j * 120}" y="286" dy=".35em" font-size="10" font-weight="700" fill="#e5e7eb">XÍ NGẦU ${j + 1}</text>`;
+            });
+            return s + '</svg>';
         }
 
         function attachBetListeners() {
@@ -1908,31 +1918,7 @@
                 SoundFX.chip();
             });
 
-            document.getElementById('btnRebet').addEventListener('click', () => {
-                if (state.phase !== 'BETTING') return;
-                const entries = Object.entries(state.lastUserBets);
-                if (entries.length === 0) return;
-                const totalNeeded = entries.reduce((sum, [, val]) => sum + val, 0);
-                if (state.balance < totalNeeded) {
-                    showBanner('KHÔNG ĐỦ SỐ DƯ', 'Vui lòng nạp thêm vốn!', 1200);
-                    return;
-                }
-                entries.forEach(([key, val]) => placeUserBet(key, val));
-            });
-
-            document.getElementById('btnDouble').addEventListener('click', () => {
-                if (state.phase !== 'BETTING') return;
-                const entries = Object.entries(state.userBets);
-                if (entries.length === 0) return;
-                const totalNeeded = entries.reduce((sum, [, val]) => sum + val, 0);
-                if (state.balance < totalNeeded) {
-                    showBanner('KHÔNG ĐỦ SỐ DƯ', 'Không đủ tiền để nhân đôi!', 1200);
-                    return;
-                }
-                entries.forEach(([key, val]) => placeUserBet(key, val));
-            });
-
-            document.getElementById('btnSqueezeMode').addEventListener('click', () => {
+                        document.getElementById('btnSqueezeMode').addEventListener('click', () => {
                 state.squeezeEnabled = !state.squeezeEnabled;
                 const statusEl = document.getElementById('squeezeStatusText');
                 statusEl.textContent = state.squeezeEnabled ? 'BẬT' : 'TẮT';
@@ -1960,32 +1946,24 @@
             document.getElementById('closeRules').onclick = () => modal.classList.add('hidden');
             document.getElementById('okRules').onclick = () => modal.classList.add('hidden');
 
-            const hModal = document.getElementById('historyModal');
-            document.getElementById('btnHistoryModal').onclick = () => openHistoryModal();
-            document.getElementById('beadRoadBox').onclick = () => openHistoryModal();
-            document.getElementById('closeHistoryModal').onclick = () => hModal.classList.add('hidden');
+            const sm = $('statModal');
+            $('beadRoadBox').onclick = () => openHistoryModal();
+            $('stClose').onclick = () => sm.classList.add('hidden');
+            sm.onclick = e => { if (e.target === sm) sm.classList.add('hidden'); };
+            $('stPrev').onclick = () => { if (stPage > 0) { stPage--; stRender(-1); } };
+            $('stNext').onclick = () => { if (stPage < 1) { stPage++; stRender(1); } };
+            addEventListener('keydown', e => { if (sm.classList.contains('hidden')) return; if (e.key === 'ArrowLeft') $('stPrev').click(); if (e.key === 'ArrowRight') $('stNext').click(); if (e.key === 'Escape') sm.classList.add('hidden'); });
+            addEventListener('resize', () => { if (!sm.classList.contains('hidden')) stFit(); });
         }
 
         function showTxToast(title, desc, tone = 'emerald') {
-            const container = document.getElementById('txToastContainer');
-            if (!container) return;
-            const toast = document.createElement('div');
-            const palette = tone === 'emerald'
-                ? 'bg-emerald-950/95 border-emerald-400 text-emerald-200'
-                : (tone === 'amber'
-                    ? 'bg-amber-950/95 border-amber-400 text-amber-200'
-                    : 'bg-rose-950/95 border-rose-400 text-rose-200');
-            toast.className = `pointer-events-auto rounded-xl border px-3 py-2 shadow-2xl text-[11px] transition-all duration-300 ${palette}`;
-            toast.innerHTML = `
-                <div class="font-display font-extrabold text-xs">${title}</div>
-                <div class="opacity-90 mt-0.5">${desc}</div>
-            `;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateX(20px)';
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
+            const box = $('txToastContainer'); if (!box) return;
+            while (box.children.length > 3) box.firstChild.remove();
+            const t = document.createElement('div'); t.className = 'tt ' + tone;
+            t.innerHTML = `<div class="tt-ic">${{ emerald: '✔', amber: '⏳', rose: '!' }[tone] || '✔'}</div><div class="min-w-0"><div class="tt-t">${title}</div><div class="tt-d">${desc}</div></div><i class="tt-bar"></i>`;
+            box.appendChild(t);
+            const rm = () => { t.classList.add('out'); setTimeout(() => t.remove(), 330); };
+            t.onclick = rm; setTimeout(rm, 3400);
         }
 
         function setWithdrawInlineNotice(type, title, desc, badgeText) {
@@ -2434,14 +2412,13 @@
         }
 
         function showBanner(title, sub, duration = 1600) {
-            const banner = document.getElementById('centerBanner');
-            document.getElementById('bannerTitle').textContent = title;
-            document.getElementById('bannerSub').textContent = sub;
-            banner.classList.remove('hidden');
-            clearTimeout(banner._timer);
-            banner._timer = setTimeout(() => {
-                banner.classList.add('hidden');
-            }, duration);
+            const b = $('centerBanner'), c = $('nbCard');
+            const t = /KHÔNG ĐỦ|HẾT SỐ/.test(title) ? 'err' : /CHỜ|NGƯNG/.test(title) ? 'warn' : /BẮT ĐẦU/.test(title) ? 'start' : /THẮNG/.test(title) ? 'win' : /KẾT QUẢ/.test(title) ? 'result' : 'info';
+            $('bannerTitle').textContent = title; $('bannerSub').textContent = sub;
+            $('nbIcon').textContent = { err: '⚠️', warn: '⏳', start: '🎲', win: '🏆', result: '🎯', info: '✨' }[t];
+            clearTimeout(b._t); b.classList.remove('hidden');
+            c.className = 'nb-card ' + t; c.style.setProperty('--d', duration + 'ms'); void c.offsetWidth; c.classList.add('in');
+            b._t = setTimeout(() => { c.classList.add('out'); b._t = setTimeout(() => b.classList.add('hidden'), 360); }, duration);
         }
 
         const ALL_CROWD_TARGETS = [
@@ -2597,6 +2574,50 @@
             }, Math.min(wonEntries.length * 110 + 420, 1100));
         }
 
+        const rnd = (a, b) => a + Math.random() * (b - a);
+        const CONF = ['#ff3b5c', '#ffd23f', '#3ddc97', '#4cc9f0', '#b967ff', '#ffffff'];
+        const FX = {
+            ps: [], on: false,
+            init() { if (this.cv) return; this.cv = $('fxCv'); this.cx = this.cv.getContext('2d'); const f = () => { this.d = Math.min(2, devicePixelRatio || 1); this.cv.width = innerWidth * this.d; this.cv.height = innerHeight * this.d; }; f(); addEventListener('resize', f); },
+            add(p) { if (this.ps.length < 700) this.ps.push(p); if (!this.on) { this.on = true; this.t = performance.now(); requestAnimationFrame(n => this.loop(n)); } },
+            loop(n) {
+                const dt = Math.min(0.033, (n - this.t) / 1000), c = this.cx; this.t = n;
+                c.setTransform(this.d, 0, 0, this.d, 0, 0); c.clearRect(0, 0, innerWidth, innerHeight);
+                this.ps = this.ps.filter(p => {
+                    p.life -= dt; if (p.life <= 0 || p.y > innerHeight + 40) return false;
+                    p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= p.drag || 1; p.r += p.vr * dt;
+                    c.globalAlpha = Math.min(1, p.life * 2); c.fillStyle = p.col;
+                    if (p.k === 'c') { c.save(); c.translate(p.x, p.y); c.scale(Math.abs(Math.cos(p.r)) + 0.08, 1); c.beginPath(); c.arc(0, 0, p.s, 0, 7); c.fill(); c.strokeStyle = '#b45309'; c.lineWidth = 1.5; c.stroke(); c.fillStyle = '#fff8'; c.beginPath(); c.arc(-p.s * 0.25, -p.s * 0.25, p.s * 0.3, 0, 7); c.fill(); c.restore(); }
+                    else if (p.k === 'r') { c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.scale(1, Math.abs(Math.cos(p.r * 1.7)) + 0.2); c.fillRect(-p.s, -p.s / 2, p.s * 2, p.s); c.restore(); }
+                    else { c.beginPath(); c.arc(p.x, p.y, p.s, 0, 7); c.fill(); }
+                    return true;
+                });
+                c.globalAlpha = 1;
+                if (this.ps.length) requestAnimationFrame(m => this.loop(m)); else { this.on = false; c.clearRect(0, 0, innerWidth, innerHeight); }
+            }
+        };
+        function confetti(x, y, n, spd, ang, spread) { for (let i = 0; i < n; i++) { const a = ang + rnd(-spread, spread), v = rnd(0.4, 1) * spd; FX.add({ k: 'r', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 900, drag: 0.995, s: rnd(3, 6), r: rnd(0, 6), vr: rnd(-9, 9), life: rnd(2, 3.4), col: CONF[i % 6] }); } }
+        function coinRain(n) { for (let i = 0; i < n; i++) FX.add({ k: 'c', x: rnd(0, innerWidth), y: rnd(-220, -10), vx: rnd(-40, 40), vy: rnd(100, 300), g: 500, s: rnd(7, 12), r: rnd(0, 6), vr: rnd(6, 12), life: rnd(2.5, 3.5), col: '#fbbf24' }); }
+        function firework(x, y) { const col = CONF[(Math.random() * 5) | 0]; for (let i = 0; i < 46; i++) { const a = i / 46 * 6.283, v = rnd(120, 300); FX.add({ k: 's', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 260, drag: 0.985, s: rnd(1.6, 3), r: 0, vr: 0, life: rnd(0.9, 1.5), col }); } }
+
+        function winCelebrate(total, d1, d2, d3, sum) {
+            const i = total >= 1e8 ? 4 : total >= 2e7 ? 3 : total >= 5e6 ? 2 : total >= 1e6 ? 1 : 0, f = $('winFx');
+            clearTimeout(f._t); FX.init();
+            f.className = ''; f.classList.add('t' + i);
+            $('wfT').textContent = ['TRÚNG THƯỞNG', 'THẮNG LỚN', 'SIÊU THẮNG', 'MEGA WIN', 'JACKPOT'][i];
+            $('wfS').textContent = `Kết quả ${d1} - ${d2} - ${d3} • Tổng ${sum}`;
+            void f.offsetWidth;
+            const cd = [500, 800, 1400, 2000, 2800][i], t0 = performance.now();
+            (function tick(n) { const p = Math.min(1, (n - t0) / cd); $('wfA').textContent = '+$' + Math.round(total * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US'); if (p < 1) requestAnimationFrame(tick); })(t0);
+            const W = innerWidth, H = innerHeight, sp = Math.sqrt(1800 * H * 0.85);
+            if (i >= 1) { const n = [0, 40, 70, 110, 170][i]; confetti(0, H, n, sp, -1.05, 0.4); confetti(W, H, n, sp, -2.1, 0.4); }
+            for (let k = 0; k < [1, 1, 2, 4, 7][i]; k++) setTimeout(() => coinRain([6, 12, 18, 30, 45][i]), k * 450);
+            if (i >= 3) for (let k = 0; k < (i === 4 ? 9 : 4); k++) setTimeout(() => firework(rnd(W * 0.15, W * 0.85), rnd(H * 0.15, H * 0.5)), 300 + k * 420);
+            if (i >= 3) { const b = $('boardViewport'); b.classList.remove('shake'); void b.offsetWidth; b.style.setProperty('--sk', i === 4 ? '9px' : '5px'); b.classList.add('shake'); }
+            for (let k = 1; k <= i; k++) setTimeout(() => SoundFX.win(), k * 260);
+            f._t = setTimeout(() => { f.classList.add('out'); f._t = setTimeout(() => f.classList.add('hidden'), 520); }, [2400, 3200, 4200, 5200, 6800][i]);
+        }
+
         function evaluateRound(d1, d2, d3) {
             if (state.roundResolved) return;
             state.roundResolved = true;
@@ -2685,14 +2706,14 @@
                 updateMoneyUI();
                 SoundFX.win();
                 triggerWinCoinBurst(wonEntries, totalWin);
-                showBanner(`THẮNG LỚN +$${totalWin.toLocaleString('en-US')}`, `Kết quả: ${d1} - ${d2} - ${d3} (Tổng ${sum})`, 3200);
+                winCelebrate(totalWin, d1, d2, d3, sum);
             } else {
                 const typeStr = isTriple ? 'BÃO' : (sum >= 11 ? 'TÀI' : 'XỈU');
                 showBanner(`KẾT QUẢ: ${sum} - ${typeStr}`, `Xúc xắc: ${d1} • ${d2} • ${d3}`, 2800);
             }
 
             const resultType = isTriple ? 'BAO' : (sum >= 11 ? 'TAI' : 'XIU');
-            state.history.push({ dice, sum, type: resultType });
+            state.history.push({ dice, sum, type: resultType, sid: state.sessionId }); if (state.history.length > 200) state.history.shift();
             renderHistory();
         }
 
