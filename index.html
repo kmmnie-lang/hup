@@ -1516,17 +1516,25 @@
         let persistReady = false;                     // chỉ cho phép ghi sau khi đã đọc xong dữ liệu cũ
         const isNum = v => typeof v === 'number' && Number.isFinite(v);
 
+        const ROUND_MS = 40000;                       // một phiên ~40s (khớp với makeFillerHistory)
+        const HISTORY_CAP = 200;                      // số phiên tối đa giữ trong bộ nhớ (khớp evaluateRound)
+
+        // Một phiên mô phỏng với mã `sid`, kết thúc lúc `timestamp`
+        function makeSimRound(sid, timestamp) {
+            const d = [0, 0, 0].map(() => 1 + Math.floor(Math.random() * 6)), t = d[0] + d[1] + d[2];
+            return {
+                dice: d, sum: t,
+                type: (d[0] === d[1] && d[1] === d[2]) ? 'BAO' : (t >= 11 ? 'TAI' : 'XIU'),
+                sid: sid,
+                timestamp: timestamp
+            };
+        }
+
         // Sinh `count` phiên mô phỏng của bàn, phiên cuối cùng có mã = lastSid (mỗi phiên cách nhau ~40s)
         function makeFillerHistory(count, lastSid) {
             const now = Date.now(), out = [];
             for (let i = 0; i < count; i++) {
-                const d = [0, 0, 0].map(() => 1 + Math.floor(Math.random() * 6)), t = d[0] + d[1] + d[2];
-                out.push({
-                    dice: d, sum: t,
-                    type: (d[0] === d[1] && d[1] === d[2]) ? 'BAO' : (t >= 11 ? 'TAI' : 'XIU'),
-                    sid: lastSid - (count - 1) + i,
-                    timestamp: now - (count - 1 - i) * 40000
-                });
+                out.push(makeSimRound(lastSid - (count - 1) + i, now - (count - 1 - i) * ROUND_MS));
             }
             return out;
         }
@@ -1563,11 +1571,36 @@
             return true;
         }
 
+        // TIME-SKIP: người chơi thoát lúc 7:00, mở lại lúc 8:00 -> bàn đã chạy tiếp trong lúc vắng mặt.
+        // Bù các phiên đã "diễn ra" vào bảng cầu và đẩy mã phiên (#sessionId) tới đúng phiên hiện tại.
+        // KHÔNG đụng tới balance / safeBalance / lịch sử cược của người chơi.
+        function applyTimeSkip(lastActiveAt) {
+            if (!isNum(lastActiveAt)) return 0;
+            const now = Date.now(), elapsed = now - lastActiveAt;
+            if (elapsed < ROUND_MS) return 0;                       // vắng mặt chưa đủ 1 phiên, hoặc đồng hồ máy bị chỉnh lùi
+            const missed = Math.floor(elapsed / ROUND_MS);
+
+            const lastHistSid = state.history.length ? state.history[state.history.length - 1].sid : 0;
+            const firstSid = Math.max(state.sessionId, lastHistSid + 1);   // phiên đang dở lúc thoát cũng tính là đã kết thúc
+            const lastSid = firstSid + missed - 1;
+
+            // Chỉ sinh chi tiết phần đuôi (tối đa HISTORY_CAP phiên); mã phiên vẫn tăng đủ `missed`
+            const gen = Math.min(missed, HISTORY_CAP), sim = [];
+            for (let i = 0; i < gen; i++) {
+                const k = missed - gen + i;                         // thứ tự phiên trong khoảng vắng mặt (0-based)
+                sim.push(makeSimRound(firstSid + k, lastActiveAt + (k + 1) * ROUND_MS));
+            }
+            state.history = state.history.concat(sim).slice(-HISTORY_CAP);
+            state.sessionId = lastSid;                              // startNewRound() sẽ ++ để ra phiên mới kế tiếp
+            return missed;
+        }
+
         function saveGameData() {
             if (!persistReady) return;
             try {
                 const val = id => { const el = document.getElementById(id); return el ? el.value : ''; };
                 localStorage.setItem(SAVE_KEY, JSON.stringify({
+                    lastActiveAt: Date.now(),
                     balance: state.balance,
                     safeBalance: state.safeBalance,
                     sessionId: state.sessionId,
@@ -1622,6 +1655,8 @@
 
                     if (isNum(data.stPage)) stPage = data.stPage >= 1 ? 1 : 0;
 
+                    applyTimeSkip(data.lastActiveAt);
+
                     if (data.bank && typeof data.bank === 'object') {
                         const sel = $('rutBankName');
                         if (sel && typeof data.bank.name === 'string' && [...sel.options].some(o => o.value === data.bank.name)) sel.value = data.bank.name;
@@ -1667,8 +1702,9 @@
                 el.addEventListener('input', saveGameData);
                 el.addEventListener('change', saveGameData);
             });
-            window.addEventListener('pagehide', saveGameData);
-            document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveGameData(); });
+            window.addEventListener('beforeunload', saveGameData);
+            window.addEventListener('pagehide', saveGameData);   // iOS Safari không phải lúc nào cũng bắn beforeunload
+            document.addEventListener('visibilitychange', () => { if (document.hidden) saveGameData(); });
         }
 
         // =====================================================================
