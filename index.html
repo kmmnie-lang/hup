@@ -825,14 +825,6 @@
 .wf-a{font:800 var(--fs) 'Chakra Petch',sans-serif;color:#fff;text-shadow:0 0 22px var(--c2),0 3px 0 #0007;line-height:1.1}.wf-s{font-size:11px;color:#cbd5e1;margin-top:3px}
 #boardViewport.shake{animation:shk .7s}@keyframes shk{10%,50%,90%{transform:translate(var(--sk,5px),calc(var(--sk,5px)*-.6))}30%,70%{transform:translate(calc(var(--sk,5px)*-1),var(--sk,5px))}100%{transform:none}}
 .bet-cell.winner{box-shadow:0 0 18px #fbbf24,inset 0 0 14px #fde04788}
-
-/* Chặn bôi xanh / copy khi đè giữ trên di động */
-html,body,*{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
-*::selection{background:transparent!important;color:inherit}
-input,textarea,select{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
-input::selection,textarea::selection{background:#3b82f666!important}
-img,svg,canvas{-webkit-user-drag:none;user-drag:none}
-body{-webkit-text-size-adjust:100%;touch-action:manipulation}
     </style>
 </head>
 <body class="justify-between p-1 sm:p-2">
@@ -1022,29 +1014,8 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
     <!-- TẦNG 4: THANH ĐIỀU KHIỂN DƯỚI -->
     <footer class="compact-footer w-full max-w-[1500px] mx-auto px-2 py-1 flex items-center gap-2 shrink-0">
         
-        <div id="playerProfileBox" class="relative flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button id="btnFutureEye" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-amber-500/60 text-slate-300 flex items-center justify-center transition active:scale-90 shrink-0" title="Xem trước tương lai (Bấm để bật/tắt)">
-                <svg id="eyeIconClosed" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
-                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
-                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
-                    <line x1="2" x2="22" y1="2" y2="22"/>
-                </svg>
-                <svg id="eyeIconOpen" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden text-cyan-300 drop-shadow-[0_0_6px_rgba(103,232,249,0.9)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
-                    <circle cx="12" cy="12" r="3"/>
-                </svg>
-            </button>
-
-            <div id="futurePreviewBox" class="hidden absolute bottom-11 left-0 bg-slate-950/95 border border-cyan-400/70 rounded-xl px-2.5 py-1.5 shadow-[0_0_20px_rgba(34,211,238,0.45)] z-50 flex items-center gap-2 backdrop-blur-md pointer-events-none">
-                <div id="futureDiceList" class="flex items-center gap-1"></div>
-                <div class="text-[11px] font-display font-extrabold leading-tight border-l border-cyan-500/30 pl-2 whitespace-nowrap">
-                    <div id="futureSumLabel" class="text-amber-300">TỔNG: 12</div>
-                    <div id="futureTypeLabel" class="text-rose-400">TÀI • CHẴN</div>
-                </div>
-            </div>
-
-            <div id="playerAvatar" class="relative hidden sm:block transition-transform duration-300">
+        <div id="playerProfileBox" class="relative flex items-center gap-1.5 sm:gap-2 shrink-0 cursor-pointer" role="button" tabindex="0" title="Xem lịch sử cược" aria-label="Xem lịch sử cược">
+            <div id="playerAvatar" class="relative hidden sm:block transition-transform duration-300 cursor-pointer">
                 <div class="w-11 h-11 rounded-full avatar-ring overflow-hidden flex items-center justify-center bg-gradient-to-br from-amber-500 to-rose-600 text-xl font-bold shadow-lg">
                     👑
                 </div>
@@ -1053,7 +1024,7 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
                 <div class="text-[10px] font-bold text-slate-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] leading-none">Bnhupppi</div>
                 <div class="flex items-center gap-0.5 text-amber-400 font-display text-sm sm:text-lg font-extrabold drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] leading-tight">
                     <span>$</span>
-                    <span id="userBalance">10,000,000</span>
+                    <span id="userBalance">0</span>
                 </div>
             </div>
         </div>
@@ -1215,7 +1186,7 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
                         </div>
 
                         <div class="flex items-center justify-between pt-1">
-                            <span class="text-[10px] text-[#a88b68]">Số dư khả dụng: <strong id="walletAvailBal" class="text-amber-300 font-display">$10,000,000</strong></span>
+                            <span class="text-[10px] text-[#a88b68]">Số dư khả dụng: <strong id="walletAvailBal" class="text-amber-300 font-display">$0</strong></span>
                             <button id="btnSubmitWithdraw" class="px-6 py-1.5 rounded-full bg-gradient-to-b from-[#d49b54] to-[#8c5828] hover:brightness-110 border border-[#fde047] text-white font-display font-extrabold text-xs shadow-lg active:scale-95 transition">
                                 RÚT TIỀN
                             </button>
@@ -1265,7 +1236,7 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
                             <div class="flex-1 space-y-1 text-[11px]">
                                 <div class="flex justify-between">
                                     <span class="text-[#a88b68]">Kênh nhận:</span>
-                                    <span id="napChannelLabel" class="text-white font-bold">MB Bank (Ảo)</span>
+                                    <span id="napChannelLabel" class="text-white font-bold">MB Bank</span>
                                 </div>
                                 <div class="flex justify-between">
                                     <span class="text-[#a88b68]">Số TK / Ví:</span>
@@ -1296,7 +1267,7 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
                     <div class="flex items-center justify-around bg-[#120c09] border border-[#4a3321] rounded-xl py-2 text-center">
                         <div>
                             <div class="text-[10px] text-[#a88b68]">SỐ DƯ NGOÀI BÀN</div>
-                            <div id="safeOuterBal" class="font-display text-sm sm:text-base font-extrabold text-amber-300">$10,000,000</div>
+                            <div id="safeOuterBal" class="font-display text-sm sm:text-base font-extrabold text-amber-300">$0</div>
                         </div>
                         <div class="h-7 w-[1px] bg-[#4a3321]"></div>
                         <div>
@@ -1316,6 +1287,55 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
                     <div id="walletHistoryList" class="space-y-1.5 text-xs"></div>
                 </div>
 
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL LỊCH SỬ CƯỢC (bấm vào avatar người chơi) -->
+    <style>
+        #playerProfileBox:hover .avatar-ring { filter: brightness(1.15); box-shadow: 0 0 14px rgba(251, 191, 36, 0.85); }
+        #playerProfileBox:focus-visible { outline: 2px solid #fde047; outline-offset: 3px; border-radius: 12px; }
+        .bh-grid { display: grid; grid-template-columns: 1.05fr 1.1fr 1.2fr 1.75fr 1fr 1.05fr; align-items: stretch; padding: 0 4px; }
+        .bh-grid > * { padding: 0 3px; }
+        .bh-grid > * + * { border-left: 1px solid rgba(212, 163, 115, 0.16); }
+        .bh-head { background: linear-gradient(#5b1e13, #3a1009); border-bottom: 1px solid #a87c4f; color: #f5d08a; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: .03em; text-align: center; height: 28px; align-items: center; }
+        .bh-row { min-height: 46px; border-bottom: 1px solid #33231a; font-size: 11px; text-align: center; }
+        .bh-row:nth-child(odd) { background: #1a120d; }
+        .bh-row:nth-child(even) { background: #2b1d14; }
+        .bh-c { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; line-height: 1.15; padding-top: 4px; padding-bottom: 4px; }
+        .bh-sub { color: #a88b68; font-size: 10px; }
+        .bh-dice { display: flex; gap: 2px; }
+        .bh-dice .dice-face { --d: 17px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), inset 0 1px 1px #fff; }
+        .bh-res { font-size: 10px; font-weight: 700; }
+        .bh-empty { display: flex; align-items: center; justify-content: center; min-height: 11rem; padding: 0 12px; text-align: center; font-size: 13px; font-weight: 700; color: #f5d08a; }
+        #betHistoryBody { scrollbar-width: thin; scrollbar-color: #6e4a2b transparent; }
+    </style>
+    <div id="betHistoryModal" class="hidden fixed inset-0 bg-black/80 z-[56] flex items-center justify-center p-2 sm:p-4 backdrop-blur-sm">
+        <div class="relative w-full max-w-3xl bg-[#231912] border-2 border-[#a87c4f] rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.95)] text-[#f3e5d0] flex flex-col max-h-[94dvh]">
+
+            <button id="closeBetHistoryModal" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-[#6e3b2e] hover:bg-[#8c4a39] border-2 border-[#d4a373] text-white font-bold text-base flex items-center justify-center shadow-lg z-20 transition active:scale-90" aria-label="Đóng">
+                ✕
+            </button>
+
+            <div class="flex justify-center px-3 pt-2 pb-2 bg-[#1a120d] border-b border-[#5c4028] rounded-t-2xl shrink-0">
+                <div class="px-8 sm:px-12 py-1 rounded-full border-2 border-[#d4a373] bg-gradient-to-b from-[#0d0805] to-[#2a1a10] shadow-[0_0_14px_rgba(212,155,84,0.45)]">
+                    <h3 class="font-display text-base sm:text-xl font-extrabold tracking-wide text-transparent bg-clip-text bg-gradient-to-b from-[#fff3b0] via-[#fbbf24] to-[#b9791a]">LỊCH SỬ CƯỢC</h3>
+                </div>
+            </div>
+
+            <div class="flex-1 min-h-0 flex flex-col p-2.5 sm:p-3">
+                <div class="flex-1 min-h-0 flex flex-col bg-[#120c09] border border-[#4a3321] rounded-xl overflow-hidden">
+                    <div class="bh-grid bh-head shrink-0">
+                        <div>PHIÊN</div><div>THỜI GIAN</div><div>CỬA ĐẶT</div><div>KẾT QUẢ</div><div>TIỀN CƯỢC</div><div>TRẢ THƯỞNG</div>
+                    </div>
+                    <div id="betHistoryBody" class="flex-1 min-h-0 overflow-y-auto"></div>
+                </div>
+            </div>
+
+            <div class="shrink-0 flex items-center justify-center gap-3 pb-2.5">
+                <button id="bhPrev" class="w-8 h-8 rounded-full bg-[#6e3b2e] hover:bg-[#8c4a39] border-2 border-[#d4a373] text-white font-bold flex items-center justify-center shadow-md transition active:scale-90 disabled:opacity-35 disabled:cursor-not-allowed" aria-label="Trang trước">&lsaquo;</button>
+                <span id="bhPageText" class="font-display text-xs sm:text-sm font-bold text-[#f5d08a] min-w-[7rem] text-center">Trang 1 / 1</span>
+                <button id="bhNext" class="w-8 h-8 rounded-full bg-[#6e3b2e] hover:bg-[#8c4a39] border-2 border-[#d4a373] text-white font-bold flex items-center justify-center shadow-md transition active:scale-90 disabled:opacity-35 disabled:cursor-not-allowed" aria-label="Trang sau">&rsaquo;</button>
             </div>
         </div>
     </div>
@@ -1464,7 +1484,7 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
             sessionId: 3674156,
             phase: 'BETTING',
             timeLeft: 25,
-            balance: 10000000,
+            balance: 0,
             safeBalance: 0,
             selectedChip: 10000,
             userBets: {},
@@ -1472,7 +1492,6 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
             botBets: {},
             roomPlayers: 148,
             squeezeEnabled: true,
-            futureEyeOpen: false,
             pendingDice: [1, 1, 1],
             forcedNextOutcome: null,
             squeezeTimer: null,
@@ -1480,30 +1499,253 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
             rutMethod: 'BANK',
             napMethod: 'QR_BANK',
             selectedNapAmount: 5000000,
-            walletTransactions: [
-                { id: 'TX1001', time: '07:45:12', type: 'NẠP VỐN', detail: 'Khởi tạo tài khoản', amount: 10000000, status: 'Thành công' }
-            ],
-            history: [
-                { dice: [5, 4, 3], sum: 12, type: 'TAI' },
-                { dice: [2, 1, 4], sum: 7, type: 'XIU' },
-                { dice: [6, 5, 4], sum: 15, type: 'TAI' },
-                { dice: [3, 3, 2], sum: 8, type: 'XIU' },
-                { dice: [4, 4, 4], sum: 12, type: 'BAO' },
-                { dice: [6, 3, 2], sum: 11, type: 'TAI' },
-                { dice: [2, 2, 1], sum: 5, type: 'XIU' },
-                { dice: [6, 2, 1], sum: 9, type: 'XIU' }
-            ]
+            userBetTimes: {},
+            betHistory: [],
+            walletTransactions: [],
+            history: []
         };
 
         const $ = id => document.getElementById(id);
-        (function seed() {
-            const h = [];
-            for (let i = 0; i < 120; i++) {
+        // =====================================================================
+        //  LƯU DỮ LIỆU (localStorage) + DỌN LỊCH SỬ QUÁ 24 GIỜ
+        // =====================================================================
+        const SAVE_KEY = 'sicbo_royal_save_v1';
+        const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;   // 86,400,000 ms
+        const HISTORY_MIN = 120;                      // số phiên tối thiểu để bảng cầu/thống kê luôn có dữ liệu
+        const BET_HISTORY_MAX = 1000;                 // chặn danh sách cược phình quá lớn (localStorage ~5MB)
+        let persistReady = false;                     // chỉ cho phép ghi sau khi đã đọc xong dữ liệu cũ
+        const isNum = v => typeof v === 'number' && Number.isFinite(v);
+
+        // Sinh `count` phiên mô phỏng của bàn, phiên cuối cùng có mã = lastSid (mỗi phiên cách nhau ~40s)
+        function makeFillerHistory(count, lastSid) {
+            const now = Date.now(), out = [];
+            for (let i = 0; i < count; i++) {
                 const d = [0, 0, 0].map(() => 1 + Math.floor(Math.random() * 6)), t = d[0] + d[1] + d[2];
-                h.push({ dice: d, sum: t, type: (d[0] === d[1] && d[1] === d[2]) ? 'BAO' : (t >= 11 ? 'TAI' : 'XIU'), sid: state.sessionId - 119 + i });
+                out.push({
+                    dice: d, sum: t,
+                    type: (d[0] === d[1] && d[1] === d[2]) ? 'BAO' : (t >= 11 ? 'TAI' : 'XIU'),
+                    sid: lastSid - (count - 1) + i,
+                    timestamp: now - (count - 1 - i) * 40000
+                });
             }
-            state.history = h;
-        })();
+            return out;
+        }
+        state.history = makeFillerHistory(HISTORY_MIN, state.sessionId);
+
+        // Xóa các mục lịch sử quá 24h (cược / nạp-rút / cầu). KHÔNG đụng tới balance & safeBalance.
+        // Trả về true nếu có mục bị xóa.
+        function cleanExpiredHistory() {
+            const now = Date.now();
+            let changed = false;
+            const keep = list => {
+                if (!Array.isArray(list)) return [];
+                const out = list.filter(item => {
+                    if (!item || typeof item !== 'object') return false;
+                    if (!isNum(item.timestamp)) { item.timestamp = now; return true; }   // bản ghi thiếu mốc giờ: bắt đầu tính 24h từ bây giờ
+                    return now - item.timestamp < HISTORY_TTL_MS;
+                });
+                if (out.length !== list.length) changed = true;
+                return out;
+            };
+            state.betHistory = keep(state.betHistory);
+            state.walletTransactions = keep(state.walletTransactions);
+            state.history = keep(state.history);
+            return changed;
+        }
+
+        // Bảng cầu / thống kê luôn cần ít nhất 1 phiên (renderHistory đọc phần tử cuối).
+        // Nếu sau khi dọn còn quá ít phiên (vd: tắt máy > 24h) thì bù phiên mô phỏng của bàn vào phía trước.
+        function ensureHistoryFloor() {
+            const h = state.history;
+            if (h.length >= HISTORY_MIN) return false;
+            const lastSid = h.length ? h[0].sid - 1 : state.sessionId;
+            state.history = makeFillerHistory(HISTORY_MIN - h.length, lastSid).concat(h);
+            return true;
+        }
+
+        function saveGameData() {
+            if (!persistReady) return;
+            try {
+                const val = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+                localStorage.setItem(SAVE_KEY, JSON.stringify({
+                    balance: state.balance,
+                    safeBalance: state.safeBalance,
+                    sessionId: state.sessionId,
+                    selectedChip: state.selectedChip,
+                    squeezeEnabled: state.squeezeEnabled,
+                    betHistory: state.betHistory,
+                    walletTransactions: state.walletTransactions,
+                    history: state.history,
+                    stPage: stPage,
+                    bank: { name: val('rutBankName'), acc: val('rutBankAcc'), holder: val('rutBankHolder') }
+                }));
+            } catch (e) { /* localStorage đầy hoặc bị chặn: bỏ qua, game vẫn chạy bình thường */ }
+        }
+
+        function loadGameData() {
+            try {
+                let data = null;
+                try { const raw = localStorage.getItem(SAVE_KEY); if (raw) data = JSON.parse(raw); } catch (e) { data = null; }
+
+                if (data && typeof data === 'object') {
+                    if (isNum(data.balance) && data.balance >= 0) state.balance = data.balance;
+                    if (isNum(data.safeBalance) && data.safeBalance >= 0) state.safeBalance = data.safeBalance;
+                    if (isNum(data.sessionId) && data.sessionId > 0) state.sessionId = Math.floor(data.sessionId);
+
+                    const chipOk = data.selectedChip === 'ALL_IN' ||
+                        [...document.querySelectorAll('.chip-btn')].some(b => b.dataset.val === String(data.selectedChip));
+                    if (chipOk) state.selectedChip = data.selectedChip;
+                    if (typeof data.squeezeEnabled === 'boolean') state.squeezeEnabled = data.squeezeEnabled;
+
+                    const okHist = h => h && Array.isArray(h.dice) && h.dice.length === 3 && isNum(h.sum) && isNum(h.sid) &&
+                        (h.type === 'TAI' || h.type === 'XIU' || h.type === 'BAO');
+                    state.history = Array.isArray(data.history)
+                        ? data.history.filter(okHist)
+                        : makeFillerHistory(HISTORY_MIN, state.sessionId);
+
+                    const okBet = r => r && typeof r.betKey === 'string' && isNum(r.amount) && isNum(r.profit) &&
+                        Array.isArray(r.dice) && r.dice.length === 3 && isNum(r.sum) && isNum(r.sid) &&
+                        (r.type === 'TAI' || r.type === 'XIU' || r.type === 'BAO');
+                    if (Array.isArray(data.betHistory)) state.betHistory = data.betHistory.filter(okBet);
+
+                    const okTx = t => t && typeof t.id === 'string' && isNum(t.amount);
+                    if (Array.isArray(data.walletTransactions)) state.walletTransactions = data.walletTransactions.filter(okTx);
+
+                    // Lệnh nạp/rút đang "Đang duyệt" mà trang bị tải lại giữa chừng: hoàn tất luôn để không mất tiền.
+                    // (Lệnh rút đã trừ tiền từ lúc gửi; lệnh nạp chưa được cộng nên cộng ở đây, đúng 1 lần.)
+                    state.walletTransactions.forEach(tx => {
+                        if (tx.status === 'Đang duyệt') {
+                            if (tx.amount > 0) state.balance += tx.amount;
+                            tx.status = 'Hoàn tất';
+                        }
+                    });
+
+                    if (isNum(data.stPage)) stPage = data.stPage >= 1 ? 1 : 0;
+
+                    if (data.bank && typeof data.bank === 'object') {
+                        const sel = $('rutBankName');
+                        if (sel && typeof data.bank.name === 'string' && [...sel.options].some(o => o.value === data.bank.name)) sel.value = data.bank.name;
+                        if ($('rutBankAcc') && typeof data.bank.acc === 'string') $('rutBankAcc').value = data.bank.acc;
+                        if ($('rutBankHolder') && typeof data.bank.holder === 'string') $('rutBankHolder').value = data.bank.holder;
+                    }
+                }
+
+                cleanExpiredHistory();
+                ensureHistoryFloor();
+                syncLoadedUI();
+                updateMoneyUI();
+                refreshWalletUI();
+            } catch (e) {
+                console.warn('Không đọc được dữ liệu đã lưu, dùng mặc định.', e);
+            } finally {
+                persistReady = true;
+            }
+            saveGameData();
+        }
+
+        // Đưa trạng thái đã khôi phục lên giao diện (phỉnh đang chọn, nút Nặn bát)
+        function syncLoadedUI() {
+            document.querySelectorAll('.chip-btn').forEach(b => b.classList.toggle('selected', b.dataset.val === String(state.selectedChip)));
+            const st = $('squeezeStatusText');
+            if (st) {
+                st.textContent = state.squeezeEnabled ? 'BẬT' : 'TẮT';
+                st.className = state.squeezeEnabled ? 'text-[8px] text-emerald-400 font-extrabold' : 'text-[8px] text-slate-400 font-extrabold';
+            }
+        }
+
+        function scrollSelectedChipIntoView() {
+            const sc = $('chipScroller'), sel = sc && sc.querySelector('.chip-btn.selected');
+            if (!sc || !sel) return;
+            const off = sel.getBoundingClientRect().left - sc.getBoundingClientRect().left + sc.scrollLeft;
+            sc.scrollLeft = Math.max(0, off - (sc.clientWidth - sel.offsetWidth) / 2);
+        }
+
+        function attachPersistenceListeners() {
+            ['rutBankName', 'rutBankAcc', 'rutBankHolder'].forEach(id => {
+                const el = $(id);
+                if (!el) return;
+                el.addEventListener('input', saveGameData);
+                el.addEventListener('change', saveGameData);
+            });
+            window.addEventListener('pagehide', saveGameData);
+            document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveGameData(); });
+        }
+
+        // =====================================================================
+        //  MODAL LỊCH SỬ CƯỢC (bấm vào avatar người chơi)
+        // =====================================================================
+        const BH_PER_PAGE = 8;
+        let bhPage = 1;
+        const pad2 = n => String(n).padStart(2, '0');
+
+        function betKeyLabel(key) {
+            const fixed = { TAI: 'Tài', XIU: 'Xỉu', CHAN: 'Chẵn', LE: 'Lẻ', ANY_TRIPLE: 'Bộ ba bất kỳ' };
+            if (fixed[key]) return fixed[key];
+            let m;
+            if ((m = /^TRIPLE_(\d)$/.exec(key))) return `Bộ ba ${m[1]}`;
+            if ((m = /^DOUBLE_(\d)$/.exec(key))) return `Đôi ${m[1]}`;
+            if ((m = /^SUM_(\d+)$/.exec(key))) return `Tổng ${m[1]}`;
+            if ((m = /^PAIR_(\d)_(\d)$/.exec(key))) return `Cặp ${m[1]}-${m[2]}`;
+            if ((m = /^SINGLE_(\d)$/.exec(key))) return `Đơn ${m[1]}`;
+            return key;
+        }
+
+        function renderBetHistory() {
+            const body = $('betHistoryBody');
+            if (!body) return;
+            const list = state.betHistory;
+            const pages = Math.max(1, Math.ceil(list.length / BH_PER_PAGE));
+            bhPage = Math.min(Math.max(1, bhPage), pages);
+
+            if (!list.length) {
+                body.innerHTML = '<div class="bh-empty">Chưa có lịch sử cược trong 24 giờ qua</div>';
+            } else {
+                const T = { TAI: ['Tài', 'text-rose-400'], XIU: ['Xỉu', 'text-sky-400'], BAO: ['Bão', 'text-amber-400'] };
+                body.innerHTML = list.slice((bhPage - 1) * BH_PER_PAGE, bhPage * BH_PER_PAGE).map(r => {
+                    const d = new Date(r.betTime || r.timestamp);
+                    const date = `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`;
+                    const time = `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+                    const t = T[r.type] || T.XIU;
+                    const payout = r.win
+                        ? `<span class="text-emerald-400">+${Math.abs(r.profit).toLocaleString('en-US')}</span>`
+                        : `<span class="text-rose-500">-${Math.abs(r.profit).toLocaleString('en-US')}</span>`;
+                    return `<div class="bh-grid bh-row">
+                        <div class="bh-c font-mono text-[#f3e5d0]">#${r.sid}</div>
+                        <div class="bh-c"><div>${date}</div><div class="bh-sub">${time}</div></div>
+                        <div class="bh-c font-bold text-amber-200">${betKeyLabel(r.betKey)}</div>
+                        <div class="bh-c"><div class="bh-dice">${r.dice.map(x => createDiceHTML(x)).join('')}</div><div class="bh-res ${t[1]}">${t[0]} (${r.sum})</div></div>
+                        <div class="bh-c font-display font-bold text-amber-300">${r.amount.toLocaleString('en-US')}</div>
+                        <div class="bh-c font-display font-extrabold">${payout}</div>
+                    </div>`;
+                }).join('');
+            }
+            body.scrollTop = 0;
+            $('bhPageText').textContent = `Trang ${bhPage} / ${pages}`;
+            $('bhPrev').disabled = bhPage <= 1;
+            $('bhNext').disabled = bhPage >= pages;
+        }
+
+        function openBetHistoryModal() {
+            bhPage = 1;
+            renderBetHistory();
+            $('betHistoryModal').classList.remove('hidden');
+            SoundFX.chip();
+        }
+        function closeBetHistoryModal() { $('betHistoryModal').classList.add('hidden'); }
+
+        function setupBetHistoryUI() {
+            const modal = $('betHistoryModal'), box = $('playerProfileBox'), avatar = $('playerAvatar');
+            if (avatar) avatar.addEventListener('click', e => { e.stopPropagation(); openBetHistoryModal(); });
+            if (box) {
+                box.addEventListener('click', openBetHistoryModal);
+                box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBetHistoryModal(); } });
+            }
+            $('closeBetHistoryModal').onclick = closeBetHistoryModal;
+            modal.addEventListener('click', e => { if (e.target === modal) closeBetHistoryModal(); });
+            $('bhPrev').onclick = () => { if (bhPage > 1) { bhPage--; renderBetHistory(); SoundFX.chip(); } };
+            $('bhNext').onclick = () => { bhPage++; renderBetHistory(); SoundFX.chip(); };
+            addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeBetHistoryModal(); });
+        }
 
         function generateRiggedOrRandomDice(forcedType) {
             if (forcedType === 'BAO') {
@@ -1631,43 +1873,6 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
             }
         }
 
-        function updateFuturePreviewUI() {
-            const box = document.getElementById('futurePreviewBox');
-            const iconClosed = document.getElementById('eyeIconClosed');
-            const iconOpen = document.getElementById('eyeIconOpen');
-            const btnEye = document.getElementById('btnFutureEye');
-            if (!box) return;
-
-            if (!state.futureEyeOpen) {
-                box.classList.add('hidden');
-                if (iconClosed) iconClosed.classList.remove('hidden');
-                if (iconOpen) iconOpen.classList.add('hidden');
-                if (btnEye) btnEye.classList.remove('border-cyan-400', 'bg-cyan-950/60');
-                return;
-            }
-
-            box.classList.remove('hidden');
-            if (iconClosed) iconClosed.classList.add('hidden');
-            if (iconOpen) iconOpen.classList.remove('hidden');
-            if (btnEye) btnEye.classList.add('border-cyan-400', 'bg-cyan-950/60');
-
-            const [d1, d2, d3] = state.pendingDice;
-            const sum = d1 + d2 + d3;
-            const isTriple = (d1 === d2 && d2 === d3);
-            const mainType = isTriple ? 'BÃO' : (sum >= 11 ? 'TÀI' : 'XỈU');
-            const parityType = isTriple ? 'ĐỒNG NHẤT' : (sum % 2 === 0 ? 'CHẴN' : 'LẺ');
-
-            const diceListEl = document.getElementById('futureDiceList');
-            const sumLabelEl = document.getElementById('futureSumLabel');
-            const typeLabelEl = document.getElementById('futureTypeLabel');
-            if (diceListEl) diceListEl.innerHTML = [d1, d2, d3].map(d => createDiceHTML(d, false)).join('');
-            if (sumLabelEl) sumLabelEl.textContent = `TỔNG: ${sum}`;
-            if (typeLabelEl) {
-                typeLabelEl.textContent = `${mainType} • ${parityType}`;
-                typeLabelEl.className = mainType === 'TÀI' ? 'text-rose-400' : (mainType === 'XỈU' ? 'text-sky-400' : 'text-amber-300');
-            }
-        }
-
         const cellMap = new Map();
         let activeFlyingChips = 0;
         const MAX_FLYING_CHIPS = 20;
@@ -1791,7 +1996,6 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
                             tapCount = 0;
                             if (state.phase === 'BETTING' || state.phase === 'SHAKING') {
                                 state.pendingDice = generateRiggedOrRandomDice(targetOutcome);
-                                updateFuturePreviewUI();
                             } else {
                                 state.forcedNextOutcome = targetOutcome;
                             }
@@ -1820,7 +2024,7 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
         let stPage = 0;
         const SC = { TAI: '#e0282e', XIU: '#2a5bd7', BAO: '#c9961a' };
         function stFit() { $('stFrame').style.transform = `scale(${Math.min(innerWidth * 0.96 / 760, innerHeight * 0.94 / 450, 1.4)})`; }
-        function openHistoryModal() { stPage = 0; $('statModal').classList.remove('hidden'); stFit(); stRender(0); }
+        function openHistoryModal() { $('statModal').classList.remove('hidden'); stFit(); stRender(0); }
         function stDot(x, y, r, h, ring) {
             return `<circle cx="${x}" cy="${y}" r="${r}" fill="${SC[h.type]}" stroke="${ring ? '#fff' : '#ffffff55'}" stroke-width="${ring ? 2 : 1}"/><text x="${x}" y="${y}" dy=".36em" text-anchor="middle" font-size="${r > 7 ? 9.5 : 8}" font-weight="700" fill="#fff">${h.sum}</text>`;
         }
@@ -1891,6 +2095,7 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
                     const rawVal = btn.dataset.val;
                     state.selectedChip = rawVal === 'ALL_IN' ? 'ALL_IN' : Number(rawVal);
                     SoundFX.chip();
+                    saveGameData();
                 });
             });
 
@@ -1932,6 +2137,7 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
                 statusEl.textContent = state.squeezeEnabled ? 'BẬT' : 'TẮT';
                 statusEl.className = state.squeezeEnabled ? 'text-[8px] text-emerald-400 font-extrabold' : 'text-[8px] text-slate-400 font-extrabold';
                 SoundFX.chip();
+                saveGameData();
                 showBanner(
                     state.squeezeEnabled ? 'ĐÃ BẬT NẶN BÁT' : 'ĐÃ TẮT NẶN BÁT',
                     state.squeezeEnabled ? 'Tự tay kéo nắp bát khi hết giờ' : 'Tự động mở bát khi hết giờ',
@@ -1943,12 +2149,6 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
                 finishSqueezeAndReveal();
             });
 
-            document.getElementById('btnFutureEye').addEventListener('click', () => {
-                state.futureEyeOpen = !state.futureEyeOpen;
-                updateFuturePreviewUI();
-                SoundFX.chip();
-            });
-
             const modal = document.getElementById('rulesModal');
             document.getElementById('btnRules').onclick = () => modal.classList.remove('hidden');
             document.getElementById('closeRules').onclick = () => modal.classList.add('hidden');
@@ -1958,8 +2158,8 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
             $('beadRoadBox').onclick = () => openHistoryModal();
             $('stClose').onclick = () => sm.classList.add('hidden');
             sm.onclick = e => { if (e.target === sm) sm.classList.add('hidden'); };
-            $('stPrev').onclick = () => { if (stPage > 0) { stPage--; stRender(-1); } };
-            $('stNext').onclick = () => { if (stPage < 1) { stPage++; stRender(1); } };
+            $('stPrev').onclick = () => { if (stPage > 0) { stPage--; stRender(-1); saveGameData(); } };
+            $('stNext').onclick = () => { if (stPage < 1) { stPage++; stRender(1); saveGameData(); } };
             addEventListener('keydown', e => { if (sm.classList.contains('hidden')) return; if (e.key === 'ArrowLeft') $('stPrev').click(); if (e.key === 'ArrowRight') $('stNext').click(); if (e.key === 'Escape') sm.classList.add('hidden'); });
             addEventListener('resize', () => { if (!sm.classList.contains('hidden')) stFit(); });
         }
@@ -2018,7 +2218,9 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
             if (innerEl) innerEl.textContent = `$${state.safeBalance.toLocaleString('en-US')}`;
 
             const histEl = document.getElementById('walletHistoryList');
-            if (histEl) {
+            if (histEl && !state.walletTransactions.length) {
+                histEl.innerHTML = '<div class="flex items-center justify-center min-h-[7rem] text-xs font-semibold text-[#a88b68]">Chưa có lịch sử giao dịch</div>';
+            } else if (histEl) {
                 histEl.innerHTML = state.walletTransactions.map(tx => {
                     const isPositive = tx.amount > 0;
                     const amtColor = isPositive ? 'text-emerald-400' : 'text-rose-400';
@@ -2114,12 +2316,14 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
                 const txRecord = {
                     id: txCode,
                     time: nowStr,
+                    timestamp: Date.now(),
                     type: 'RÚT TIỀN',
                     detail: methodLabel,
                     amount: -rawAmt,
                     status: 'Đang duyệt'
                 };
                 state.walletTransactions.unshift(txRecord);
+                saveGameData();
                 document.getElementById('rutAmountInput').value = '';
                 refreshWalletUI();
                 SoundFX.chip();
@@ -2134,6 +2338,7 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
 
                 setTimeout(() => {
                     txRecord.status = 'Hoàn tất';
+                    saveGameData();
                     refreshWalletUI();
                     SoundFX.win();
                     setWithdrawInlineNotice(
@@ -2164,7 +2369,7 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
                     const chEl = document.getElementById('napChannelLabel');
                     const accEl = document.getElementById('napAccLabel');
                     if (state.napMethod === 'QR_BANK') {
-                        chEl.textContent = 'MB Bank (Ảo)';
+                        chEl.textContent = 'MB Bank';
                         accEl.textContent = '8888 9999 6868';
                     } else if (state.napMethod === 'EWALLET') {
                         chEl.textContent = 'Ví MoMo / ZaloPay';
@@ -2217,12 +2422,14 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
                 const txRecord = {
                     id: txCode,
                     time: nowStr,
+                    timestamp: Date.now(),
                     type: 'NẠP ĐIỂM',
                     detail: document.getElementById('napChannelLabel').textContent,
                     amount: addVal,
                     status: 'Đang duyệt'
                 };
                 state.walletTransactions.unshift(txRecord);
+                saveGameData();
                 refreshWalletUI();
                 SoundFX.chip();
                 showTxToast('⏳ ĐANG KIỂM TRA GIAO DỊCH NẠP', `Mã #${txCode} • +$${addVal.toLocaleString('en-US')}`, 'amber');
@@ -2230,6 +2437,7 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
                 setTimeout(() => {
                     state.balance += addVal;
                     txRecord.status = 'Hoàn tất';
+                    saveGameData();
                     updateMoneyUI();
                     refreshWalletUI();
                     SoundFX.win();
@@ -2242,6 +2450,7 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
                 if (!val || val <= 0 || val > state.balance) return;
                 state.balance -= val;
                 state.safeBalance += val;
+                saveGameData();
                 document.getElementById('safeAmountInput').value = '';
                 updateMoneyUI();
                 refreshWalletUI();
@@ -2253,6 +2462,7 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
                 if (!val || val <= 0 || val > state.safeBalance) return;
                 state.safeBalance -= val;
                 state.balance += val;
+                saveGameData();
                 document.getElementById('safeAmountInput').value = '';
                 updateMoneyUI();
                 refreshWalletUI();
@@ -2321,8 +2531,10 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
             }
             state.balance -= actualAmount;
             state.userBets[betKey] = (state.userBets[betKey] || 0) + actualAmount;
+            if (!state.userBetTimes[betKey]) state.userBetTimes[betKey] = Date.now();
             SoundFX.chip();
             updateMoneyUI();
+            saveGameData();
             animateUserChipToCell(betKey, actualAmount);
             renderCellChips(betKey);
         }
@@ -2721,8 +2933,32 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
             }
 
             const resultType = isTriple ? 'BAO' : (sum >= 11 ? 'TAI' : 'XIU');
-            state.history.push({ dice, sum, type: resultType, sid: state.sessionId }); if (state.history.length > 200) state.history.shift();
+            const nowTs = Date.now();
+            state.history.push({ dice, sum, type: resultType, sid: state.sessionId, timestamp: nowTs }); if (state.history.length > 200) state.history.shift();
             renderHistory();
+
+            const betRecords = Object.entries(state.userBets).map(([betKey, amount]) => {
+                const mult = winningBets[betKey];
+                const win = !!mult;
+                return {
+                    sid: state.sessionId,
+                    timestamp: nowTs,
+                    betTime: state.userBetTimes[betKey] || nowTs,
+                    betKey,
+                    amount,
+                    dice: [...dice],
+                    sum,
+                    type: resultType,
+                    win,
+                    profit: win ? amount * mult - amount : -amount
+                };
+            });
+            if (betRecords.length) {
+                state.betHistory.unshift(...betRecords);
+                if (state.betHistory.length > BET_HISTORY_MAX) state.betHistory.length = BET_HISTORY_MAX;
+                if (!$('betHistoryModal').classList.contains('hidden')) renderBetHistory();
+            }
+            saveGameData();
         }
 
         function createSqueezeDice3D(val) {
@@ -2876,6 +3112,10 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
         }
 
         function startNewRound() {
+            const histChanged = cleanExpiredHistory();
+            const histFilled = ensureHistoryFloor();
+            if (histChanged || histFilled) renderHistory();
+
             clearInterval(botRushTimer);
             clearInterval(botRushTimer2);
             clearInterval(crowdRushTimer);
@@ -2885,6 +3125,7 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
             }
 
             state.userBets = {};
+            state.userBetTimes = {};
             state.botBets = {};
             state.roundResolved = false;
             BOTS.forEach(b => { b.bets = {}; });
@@ -2896,10 +3137,10 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
 
             state.pendingDice = generateRiggedOrRandomDice(state.forcedNextOutcome);
             state.forcedNextOutcome = null;
-            updateFuturePreviewUI();
 
             state.sessionId++;
             document.getElementById('sessionId').textContent = `#${state.sessionId}`;
+            saveGameData();
             const md5El = document.getElementById('sessionMd5');
             if (md5El) {
                 const chars = '0123456789abcdef';
@@ -3008,9 +3249,6 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
             }
         }, 1000);
 
-        document.addEventListener('contextmenu', e => { if (!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) e.preventDefault(); });
-        document.addEventListener('selectstart', e => { if (!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) e.preventDefault(); });
-        document.addEventListener('dragstart', e => e.preventDefault());
         window.addEventListener('resize', fitBoardToScreen);
         window.addEventListener('orientationchange', () => setTimeout(fitBoardToScreen, 120));
 
@@ -3018,7 +3256,11 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
         function bootGame() {
             if (gameBooted) return;
             gameBooted = true;
+            loadGameData();
             initBoardUI();
+            setupBetHistoryUI();
+            attachPersistenceListeners();
+            setTimeout(scrollSelectedChipIntoView, 160);
             startNewRound();
         }
 
