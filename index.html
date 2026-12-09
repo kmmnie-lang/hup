@@ -1302,6 +1302,7 @@
         .bh-row { min-height: 46px; border-bottom: 1px solid #33231a; font-size: 11px; text-align: center; }
         .bh-row:nth-child(odd) { background: #1a120d; }
         .bh-row:nth-child(even) { background: #2b1d14; }
+        .bh-sum { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 2px 10px; padding: 6px 8px; background: linear-gradient(#4a2c12, #2e1a0b); border-top: 1px solid #a87c4f; border-bottom: 2px solid #a87c4f; font-size: 11px; color: #f5d08a; font-family: 'Chakra Petch', sans-serif; }
         .bh-c { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; line-height: 1.15; padding-top: 4px; padding-bottom: 4px; }
         .bh-sub { color: #a88b68; font-size: 10px; }
         .bh-dice { display: flex; gap: 2px; }
@@ -1326,7 +1327,7 @@
             <div class="flex-1 min-h-0 flex flex-col p-2.5 sm:p-3">
                 <div class="flex-1 min-h-0 flex flex-col bg-[#120c09] border border-[#4a3321] rounded-xl overflow-hidden">
                     <div class="bh-grid bh-head shrink-0">
-                        <div>PHIÊN</div><div>THỜI GIAN</div><div>CỬA ĐẶT</div><div>KẾT QUẢ</div><div>TIỀN CƯỢC</div><div>TRẢ THƯỞNG</div>
+                        <div>PHIÊN</div><div>THỜI GIAN</div><div>CỬA ĐẶT</div><div>KẾT QUẢ</div><div>TIỀN CƯỢC</div><div>LÃI / LỖ</div>
                     </div>
                     <div id="betHistoryBody" class="flex-1 min-h-0 overflow-y-auto"></div>
                 </div>
@@ -1601,6 +1602,9 @@
                 const val = id => { const el = document.getElementById(id); return el ? el.value : ''; };
                 localStorage.setItem(SAVE_KEY, JSON.stringify({
                     lastActiveAt: Date.now(),
+                    // cược của ván CHƯA có kết quả: nếu thoát giữa chừng thì lần sau hoàn lại, không mất tiền
+                    pendingBets: (!state.roundResolved && Object.keys(state.userBets).length)
+                        ? { sid: state.sessionId, bets: state.userBets } : null,
                     balance: state.balance,
                     safeBalance: state.safeBalance,
                     sessionId: state.sessionId,
@@ -1624,6 +1628,12 @@
                     if (isNum(data.balance) && data.balance >= 0) state.balance = data.balance;
                     if (isNum(data.safeBalance) && data.safeBalance >= 0) state.safeBalance = data.safeBalance;
                     if (isNum(data.sessionId) && data.sessionId > 0) state.sessionId = Math.floor(data.sessionId);
+
+                    // Ván đang dở khi thoát: tiền cược đã bị trừ nhưng ván không còn nữa -> hoàn lại đúng 1 lần
+                    if (data.pendingBets && data.pendingBets.bets && typeof data.pendingBets.bets === 'object') {
+                        const refund = Object.values(data.pendingBets.bets).reduce((a, v) => a + (isNum(v) && v > 0 ? v : 0), 0);
+                        if (refund > 0) { state.balance += refund; state.pendingRefund = refund; }
+                    }
 
                     const chipOk = data.selectedChip === 'ALL_IN' ||
                         [...document.querySelectorAll('.chip-btn')].some(b => b.dataset.val === String(data.selectedChip));
@@ -1710,7 +1720,7 @@
         // =====================================================================
         //  MODAL LỊCH SỬ CƯỢC (bấm vào avatar người chơi)
         // =====================================================================
-        const BH_PER_PAGE = 8;
+        const BH_PER_PAGE = 3;   // số VÁN mỗi trang (mỗi ván có nhiều cửa + 1 dòng tổng)
         let bhPage = 1;
         const pad2 = n => String(n).padStart(2, '0');
 
@@ -1729,29 +1739,47 @@
         function renderBetHistory() {
             const body = $('betHistoryBody');
             if (!body) return;
-            const list = state.betHistory;
-            const pages = Math.max(1, Math.ceil(list.length / BH_PER_PAGE));
+            // Gom các cửa cùng một phiên thành 1 ván (betHistory đã xếp mới -> cũ)
+            const rounds = [];
+            state.betHistory.forEach(r => {
+                const last = rounds[rounds.length - 1];
+                if (last && last.sid === r.sid) last.rows.push(r); else rounds.push({ sid: r.sid, rows: [r] });
+            });
+            const pages = Math.max(1, Math.ceil(rounds.length / BH_PER_PAGE));
             bhPage = Math.min(Math.max(1, bhPage), pages);
+            const fmt = n => Math.abs(n).toLocaleString('en-US');
+            const sgn = n => (n > 0 ? '+' : (n < 0 ? '-' : '')) + fmt(n);
+            const pick = n => n > 0 ? 'text-emerald-400' : (n < 0 ? 'text-rose-500' : 'text-slate-300');
 
-            if (!list.length) {
+            if (!rounds.length) {
                 body.innerHTML = '<div class="bh-empty">Chưa có lịch sử cược trong 24 giờ qua</div>';
             } else {
                 const T = { TAI: ['Tài', 'text-rose-400'], XIU: ['Xỉu', 'text-sky-400'], BAO: ['Bão', 'text-amber-400'] };
-                body.innerHTML = list.slice((bhPage - 1) * BH_PER_PAGE, bhPage * BH_PER_PAGE).map(r => {
-                    const d = new Date(r.betTime || r.timestamp);
-                    const date = `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`;
-                    const time = `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
-                    const t = T[r.type] || T.XIU;
-                    const payout = r.win
-                        ? `<span class="text-emerald-400">+${Math.abs(r.profit).toLocaleString('en-US')}</span>`
-                        : `<span class="text-rose-500">-${Math.abs(r.profit).toLocaleString('en-US')}</span>`;
-                    return `<div class="bh-grid bh-row">
-                        <div class="bh-c font-mono text-[#f3e5d0]">#${r.sid}</div>
-                        <div class="bh-c"><div>${date}</div><div class="bh-sub">${time}</div></div>
-                        <div class="bh-c font-bold text-amber-200">${betKeyLabel(r.betKey)}</div>
-                        <div class="bh-c"><div class="bh-dice">${r.dice.map(x => createDiceHTML(x)).join('')}</div><div class="bh-res ${t[1]}">${t[0]} (${r.sum})</div></div>
-                        <div class="bh-c font-display font-bold text-amber-300">${r.amount.toLocaleString('en-US')}</div>
-                        <div class="bh-c font-display font-extrabold">${payout}</div>
+                body.innerHTML = rounds.slice((bhPage - 1) * BH_PER_PAGE, bhPage * BH_PER_PAGE).map(rd => {
+                    let totalBet = 0, totalGet = 0;
+                    const rowsHtml = rd.rows.map(r => {
+                        const get = isNum(r.payout) ? r.payout : (r.win ? r.profit + r.amount : 0);   // bản ghi cũ chưa có payout
+                        const net = get - r.amount;
+                        totalBet += r.amount; totalGet += get;
+                        const d = new Date(isNum(r.betTime) ? r.betTime : r.timestamp);
+                        const date = `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`;
+                        const time = `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+                        const t = T[r.type] || T.XIU;
+                        return `<div class="bh-grid bh-row">
+                            <div class="bh-c font-mono text-[#f3e5d0]">#${r.sid}</div>
+                            <div class="bh-c"><div>${date}</div><div class="bh-sub">${time}</div></div>
+                            <div class="bh-c font-bold text-amber-200">${betKeyLabel(r.betKey)}</div>
+                            <div class="bh-c"><div class="bh-dice">${r.dice.map(x => createDiceHTML(x)).join('')}</div><div class="bh-res ${t[1]}">${t[0]} (${r.sum})</div></div>
+                            <div class="bh-c font-display font-bold text-amber-300">${fmt(r.amount)}</div>
+                            <div class="bh-c font-display font-extrabold"><span class="${pick(net)}">${sgn(net)}</span>${get > 0 ? `<span class="bh-sub">Nhận ${fmt(get)}</span>` : ''}</div>
+                        </div>`;
+                    }).join('');
+                    const roundNet = totalGet - totalBet;
+                    return rowsHtml + `<div class="bh-sum">
+                        <span>VÁN #${rd.sid}</span>
+                        <span>Cược <b class="text-amber-300">${fmt(totalBet)}</b></span>
+                        <span>Nhận <b class="text-emerald-300">${fmt(totalGet)}</b></span>
+                        <span>${roundNet >= 0 ? 'Lãi' : 'Lỗ'} <b class="${pick(roundNet)}">${sgn(roundNet)}</b></span>
                     </div>`;
                 }).join('');
             }
@@ -2920,7 +2948,7 @@
             const wonEntries = [];
             Object.entries(state.userBets).forEach(([betKey, amount]) => {
                 if (winningBets[betKey]) {
-                    const winAmt = amount * winningBets[betKey];
+                    const winAmt = Math.round(amount * winningBets[betKey]);   // tỷ lệ 9.5 có thể ra số lẻ -> làm tròn đồng nhất
                     totalWin += winAmt;
                     wonEntries.push([betKey, winAmt]);
                 }
@@ -2957,15 +2985,22 @@
                 }
             });
 
+            // Tổng tiền đã cược + tổng tiền nhận về (gồm cả vốn) + lãi/lỗ ròng của cả ván
+            const totalStake = Object.values(state.userBets).reduce((a, b) => a + b, 0);
+            const netRound = totalWin - totalStake;
+
             if (totalWin > 0) {
                 state.balance += totalWin;
                 updateMoneyUI();
                 SoundFX.win();
                 triggerWinCoinBurst(wonEntries, totalWin);
-                winCelebrate(totalWin, d1, d2, d3, sum);
+            }
+            if (netRound > 0) {
+                winCelebrate(netRound, d1, d2, d3, sum);          // chỉ ăn mừng khi cả ván có LÃI thật
             } else {
                 const typeStr = isTriple ? 'BÃO' : (sum >= 11 ? 'TÀI' : 'XỈU');
-                showBanner(`KẾT QUẢ: ${sum} - ${typeStr}`, `Xúc xắc: ${d1} • ${d2} • ${d3}`, 2800);
+                const tail = totalStake <= 0 ? '' : (netRound === 0 ? ' • Hòa vốn' : ` • Thua -$${formatMoney(-netRound)}`);
+                showBanner(`KẾT QUẢ: ${sum} - ${typeStr}`, `Xúc xắc: ${d1} • ${d2} • ${d3}${tail}`, 2800);
             }
 
             const resultType = isTriple ? 'BAO' : (sum >= 11 ? 'TAI' : 'XIU');
@@ -2976,22 +3011,29 @@
             const betRecords = Object.entries(state.userBets).map(([betKey, amount]) => {
                 const mult = winningBets[betKey];
                 const win = !!mult;
+                const payout = win ? Math.round(amount * mult) : 0;             // tiền nhận về (đã gồm vốn), thua = 0
+                const bt = state.userBetTimes[betKey];
                 return {
                     sid: state.sessionId,
-                    timestamp: nowTs,
-                    betTime: state.userBetTimes[betKey] || nowTs,
+                    timestamp: nowTs,                                // lúc ra kết quả
+                    betTime: (isNum(bt) && bt <= nowTs) ? bt : nowTs,// lúc đặt cược (phỉnh đầu tiên vào cửa này)
                     betKey,
                     amount,
                     dice: [...dice],
                     sum,
                     type: resultType,
                     win,
-                    profit: win ? amount * mult - amount : -amount
+                    payout,
+                    profit: payout - amount                          // lãi/lỗ ròng của cửa này
                 };
-            });
+            }).sort((a, b) => b.betTime - a.betTime);                // mới đặt nhất lên trước, cùng chiều với các ván
             if (betRecords.length) {
                 state.betHistory.unshift(...betRecords);
-                if (state.betHistory.length > BET_HISTORY_MAX) state.betHistory.length = BET_HISTORY_MAX;
+                if (state.betHistory.length > BET_HISTORY_MAX) {
+                    let cut = BET_HISTORY_MAX;                       // không cắt ngang một ván, tránh tổng ván bị sai
+                    while (cut > 0 && state.betHistory[cut - 1].sid === state.betHistory[cut].sid) cut--;
+                    state.betHistory.length = cut;
+                }
                 if (!$('betHistoryModal').classList.contains('hidden')) renderBetHistory();
             }
             saveGameData();
@@ -3298,6 +3340,10 @@
             attachPersistenceListeners();
             setTimeout(scrollSelectedChipIntoView, 160);
             startNewRound();
+            if (state.pendingRefund) {
+                const amt = state.pendingRefund; state.pendingRefund = 0;
+                setTimeout(() => showBanner('HOÀN TIỀN CƯỢC', `Ván đang dở lúc thoát đã hoàn $${formatMoney(amt)}`, 2600), 4200);
+            }
         }
 
         if (document.readyState === 'loading') {
