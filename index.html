@@ -22,7 +22,17 @@
         * {
             box-sizing: border-box;
             user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            -webkit-touch-callout: none;
             -webkit-tap-highlight-color: transparent;
+        }
+
+        input, select, textarea {
+            user-select: text;
+            -webkit-user-select: text;
+            -webkit-touch-callout: default;
         }
 
         body {
@@ -1820,16 +1830,7 @@
             };
             state.betHistory = keep(state.betHistory);
             state.walletTransactions = keep(state.walletTransactions);
-            state.history = keep(state.history);
             return changed;
-        }
-
-        function ensureHistoryFloor() {
-            const h = state.history;
-            if (h.length >= HISTORY_MIN) return false;
-            const lastSid = h.length ? h[0].sid - 1 : state.sessionId;
-            state.history = makeFillerHistory(HISTORY_MIN - h.length, lastSid).concat(h);
-            return true;
         }
 
         function saveGameData() {
@@ -1844,7 +1845,6 @@
                     squeezeEnabled: state.squeezeEnabled,
                     betHistory: state.betHistory,
                     walletTransactions: state.walletTransactions,
-                    history: state.history,
                     stPage: stPage,
                     bank: { name: val('rutBankName'), acc: val('rutBankAcc'), holder: val('rutBankHolder') }
                 }));
@@ -1865,12 +1865,6 @@
                         [...document.querySelectorAll('.chip-btn')].some(b => b.dataset.val === String(data.selectedChip));
                     if (chipOk) state.selectedChip = data.selectedChip;
                     if (typeof data.squeezeEnabled === 'boolean') state.squeezeEnabled = data.squeezeEnabled;
-
-                    const okHist = h => h && Array.isArray(h.dice) && h.dice.length === 3 && isNum(h.sum) && isNum(h.sid) &&
-                        (h.type === 'TAI' || h.type === 'XIU' || h.type === 'BAO');
-                    state.history = Array.isArray(data.history)
-                        ? data.history.filter(okHist)
-                        : makeFillerHistory(HISTORY_MIN, state.sessionId);
 
                     const okBet = r => r && typeof r.betKey === 'string' && isNum(r.amount) && isNum(r.profit) &&
                         Array.isArray(r.dice) && r.dice.length === 3 && isNum(r.sum) && isNum(r.sid) &&
@@ -1897,8 +1891,8 @@
                     }
                 }
 
+                state.history = makeFillerHistory(HISTORY_MIN, state.sessionId);
                 cleanExpiredHistory();
-                ensureHistoryFloor();
                 syncLoadedUI();
                 updateMoneyUI();
                 refreshWalletUI();
@@ -3558,9 +3552,7 @@
         }
 
         function startNewRound() {
-            const histChanged = cleanExpiredHistory();
-            const histFilled = ensureHistoryFloor();
-            if (histChanged || histFilled) renderHistory();
+            cleanExpiredHistory();
 
             clearInterval(botRushTimer);
             clearInterval(botRushTimer2);
@@ -3699,9 +3691,23 @@
         window.addEventListener('resize', fitBoardToScreen);
         window.addEventListener('orientationchange', () => setTimeout(fitBoardToScreen, 150));
 
+        document.addEventListener('contextmenu', (e) => {
+            const tag = e.target && e.target.tagName;
+            if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+                e.preventDefault();
+            }
+        });
+        document.addEventListener('selectstart', (e) => {
+            const tag = e.target && e.target.tagName;
+            if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+                e.preventDefault();
+            }
+        });
+
         initBoardUI();
         setupBetHistoryUI();
         loadGameData();
+        renderHistory();
         scrollSelectedChipIntoView();
         attachPersistenceListeners();
         updateMoneyUI();
