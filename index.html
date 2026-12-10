@@ -836,6 +836,97 @@
 .wf-a{font:800 var(--fs) 'Chakra Petch',sans-serif;color:#fff;text-shadow:0 0 22px var(--c2),0 3px 0 #0007;line-height:1.1}.wf-s{font-size:11px;color:#cbd5e1;margin-top:3px}
 #boardViewport.shake{animation:shk .7s}@keyframes shk{10%,50%,90%{transform:translate(var(--sk,5px),calc(var(--sk,5px)*-.6))}30%,70%{transform:translate(calc(var(--sk,5px)*-1),var(--sk,5px))}100%{transform:none}}
 .bet-cell.winner{box-shadow:0 0 18px #fbbf24,inset 0 0 14px #fde04788}
+
+/* ===== GIAO DIỆN NẠP TIỀN 3 CỘT ROYAL + VIETQR ĐỘNG ===== */
+.nap-cat-btn {
+    position: relative;
+    width: 100%;
+    padding: 8px 6px;
+    border-radius: 9999px;
+    border: 1.5px solid #5c4028;
+    background: linear-gradient(180deg, #2d2018 0%, #1c130e 100%);
+    color: #d6bfa0;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    text-align: center;
+    transition: all 0.16s ease;
+    cursor: pointer;
+}
+.nap-cat-btn:hover { border-color: #d4a373; color: #fff; }
+.nap-cat-btn.active {
+    border: 2px solid #fde047;
+    background: linear-gradient(180deg, #e0a95b 0%, #99612b 100%);
+    color: #ffffff;
+    font-weight: 800;
+    box-shadow: 0 0 12px rgba(234, 179, 8, 0.55), inset 0 1px 1px rgba(255,255,255,0.45);
+}
+.nap-prov-btn {
+    height: 34px;
+    border-radius: 9999px;
+    border: 2px solid #4a3321;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    transition: transform 0.12s, box-shadow 0.15s, border-color 0.15s;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.nap-prov-btn:hover { transform: translateY(-1px); border-color: #d4a373; }
+.nap-prov-btn.active {
+    border-color: #fde047 !important;
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.75);
+    transform: scale(1.03);
+}
+.nap-quick-btn {
+    padding: 5px 4px;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #5e3f27 0%, #3d2818 100%);
+    border: 1px solid #8a5e3b;
+    color: #f5deb3;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    text-align: center;
+    transition: all 0.12s;
+    cursor: pointer;
+}
+.nap-quick-btn:hover { border-color: #fde047; color: #fff; filter: brightness(1.12); }
+.nap-quick-btn.active {
+    border-color: #fde047;
+    background: linear-gradient(180deg, #9c6838 0%, #664120 100%);
+    color: #fde047;
+    box-shadow: 0 0 8px rgba(250, 204, 21, 0.45);
+}
+.nap-tao-ma-btn {
+    background: linear-gradient(180deg, #fff3a8 0%, #f5c344 48%, #d4911d 100%);
+    border: 2px solid #fef9c3;
+    color: #3d2206;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.5), inset 0 1px 1px #ffffff;
+    transition: transform 0.12s, filter 0.12s;
+}
+.nap-tao-ma-btn:hover { filter: brightness(1.07); }
+.nap-tao-ma-btn:active { transform: scale(0.96); }
+.qr-copy-mini {
+    padding: 1px 7px;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #d99b4e, #8c5828);
+    border: 1px solid #fde047;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.qr-copy-mini:active { transform: scale(0.93); }
     </style>
 </head>
 <body class="justify-between p-1 sm:p-2">
@@ -1088,7 +1179,7 @@
 
     <!-- MODAL GIAO DỊCH NẠP / RÚT TIỀN ẢO / KÉT SẮT / LỊCH SỬ GD -->
     <div id="walletModal" class="hidden fixed inset-0 bg-black/80 z-[55] flex items-center justify-center p-2 sm:p-4 backdrop-blur-sm">
-        <div class="relative w-full max-w-2xl bg-[#231912] border-2 border-[#a87c4f] rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.95)] text-[#f3e5d0] flex flex-col max-h-[92dvh] overflow-visible">
+        <div class="relative w-full max-w-3xl bg-[#231912] border-2 border-[#a87c4f] rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.95)] text-[#f3e5d0] flex flex-col max-h-[92dvh] overflow-visible">
             
             <button id="closeWalletModal" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-[#6e3b2e] hover:bg-[#8c4a39] border-2 border-[#d4a373] text-white font-bold text-base flex items-center justify-center shadow-lg z-20 transition active:scale-90">
                 ✕
@@ -1205,71 +1296,264 @@
                     </div>
                 </div>
 
-                <!-- 2. TAB NẠP TIỀN ẢO -->
-                <div id="wpanel-NAP" class="wallet-panel hidden flex flex-col sm:flex-row gap-3">
-                    <div class="flex sm:flex-col gap-1.5 sm:w-36 shrink-0">
-                        <button class="nap-method-btn active relative flex-1 sm:flex-none py-2 px-2.5 rounded-xl border-2 border-[#fde047] bg-gradient-to-r from-[#c78d46] to-[#8c5828] text-white font-display font-extrabold text-[11px] sm:text-xs text-center shadow-md transition" data-napmethod="QR_BANK">
-                            <span class="absolute -top-2 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-[8px] font-extrabold px-1.5 py-0.2 rounded-full shadow">TỰ ĐỘNG</span>
-                            QR NGÂN HÀNG
+                <!-- 2. TAB NẠP TIỀN 3 CỘT ROYAL + VIETQR ĐỘNG -->
+                <div id="wpanel-NAP" class="wallet-panel hidden flex flex-col md:flex-row gap-2.5">
+                    
+                    <!-- CỘT TRÁI: 5 DANH MỤC NẠP -->
+                    <div class="grid grid-cols-5 md:flex md:flex-col gap-1.5 md:w-28 shrink-0 pt-1">
+                        <button type="button" class="nap-cat-btn" data-napcat="CRYPTO">
+                            <span class="absolute -top-2 left-1/2 -translate-x-1/2 bg-gradient-to-b from-rose-500 to-red-700 border border-amber-200/70 text-white text-[7.5px] font-extrabold px-1.5 py-0.2 rounded-full shadow leading-tight">NHANH</span>
+                            TIỀN ẢO
                         </button>
-                        <button class="nap-method-btn flex-1 sm:flex-none py-2 px-2.5 rounded-xl border border-[#5c4028] bg-[#2d2018] text-[#d6bfa0] font-display font-bold text-[11px] sm:text-xs text-center transition" data-napmethod="EWALLET">
+                        <button type="button" class="nap-cat-btn active" data-napcat="FLASHPAY">
+                            FLASHPAY
+                        </button>
+                        <button type="button" class="nap-cat-btn" data-napcat="EWALLET">
                             VÍ ĐIỆN TỬ
                         </button>
-                        <button class="nap-method-btn flex-1 sm:flex-none py-2 px-2.5 rounded-xl border border-[#5c4028] bg-[#2d2018] text-[#d6bfa0] font-display font-bold text-[11px] sm:text-xs text-center transition" data-napmethod="NAP_CARD">
+                        <button type="button" class="nap-cat-btn" data-napcat="CARD">
                             THẺ CÀO
+                        </button>
+                        <button type="button" class="nap-cat-btn" data-napcat="GIFTCODE">
+                            GIFTCODE
                         </button>
                     </div>
 
-                    <div class="flex-1 bg-[#1b130e] border border-[#4a3321] rounded-xl p-3 space-y-2.5">
-                        <div class="flex items-center justify-between text-[10px] text-[#cbb08c] border-b border-[#3d291a] pb-1">
-                            <span>Cổng nạp điểm mô phỏng giải trí</span>
-                            <span class="text-emerald-400 font-bold">● Tỷ lệ 1:1</span>
-                        </div>
-
-                        <div class="grid grid-cols-4 gap-1.5">
-                            <button type="button" class="nap-pack-btn py-1.5 rounded-lg bg-[#2d2018] hover:bg-[#453124] border border-amber-500/50 text-amber-300 font-display font-extrabold text-xs transition active:scale-95" data-add="1000000">1M</button>
-                            <button type="button" class="nap-pack-btn active py-1.5 rounded-lg bg-[#573b29] border-2 border-[#fde047] text-white font-display font-extrabold text-xs transition active:scale-95" data-add="5000000">5M</button>
-                            <button type="button" class="nap-pack-btn py-1.5 rounded-lg bg-[#2d2018] hover:bg-[#453124] border border-amber-500/50 text-amber-300 font-display font-extrabold text-xs transition active:scale-95" data-add="20000000">20M</button>
-                            <button type="button" class="nap-pack-btn py-1.5 rounded-lg bg-[#2d2018] hover:bg-[#453124] border border-amber-500/50 text-amber-300 font-display font-extrabold text-xs transition active:scale-95" data-add="100000000">100M</button>
-                        </div>
-
-                        <div class="flex items-center gap-2">
-                            <label class="text-[11px] text-[#d6bfa0] font-semibold shrink-0">Số tiền nạp:</label>
-                            <input id="napCustomAmountInput" type="number" min="1000" step="1000" value="5000000" placeholder="Nhập số điểm bất kỳ..." class="flex-1 bg-[#120c09] border border-[#4a3321] rounded-full px-3 py-1.5 text-xs text-amber-300 text-center font-display font-bold focus:outline-none focus:border-amber-400">
-                        </div>
-
-                        <div class="flex items-center gap-3 bg-[#120c09] border border-[#4a3321] rounded-xl p-2.5">
-                            <div class="w-20 h-20 bg-white rounded-lg p-1.5 shrink-0 flex flex-col items-center justify-center shadow">
-                                <svg viewBox="0 0 36 36" class="w-full h-full fill-slate-900">
-                                    <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zm18-4h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zm10-24h2v4h-2V4zm4 2h2v4h-2V6zm-4 6h4v2h-4v-2zm-2 4h2v4h-2v-4zm4 2h4v2h-4v-2zm6-2h2v4h-2v-4zm4 2h4v2h-4v-2zm-14 4h2v4h-2v-4zm4 2h6v2h-6v-2zm8 0h4v4h-4v-4zm-12 6h4v2h-4v-2zm6 2h4v2h-4v-2zm6-2h4v4h-4v-4z"/>
-                                </svg>
+                    <!-- CỘT GIỮA: FORM TẠO MÃ / THẺ CÀO / GIFTCODE -->
+                    <div class="flex-1 bg-[#1b130e] border border-[#5c4028] rounded-xl p-2.5 sm:p-3 flex flex-col justify-between">
+                        
+                        <!-- VÙNG 1: FLASHPAY / TIỀN ẢO / VÍ ĐIỆN TỬ -->
+                        <div id="napCenterStandard" class="space-y-2.5">
+                            <div class="text-center text-xs font-bold text-[#e6d2b5]">Chọn nhà cung cấp</div>
+                            
+                            <!-- LƯỚI 2x4 NHÀ CUNG CẤP -->
+                            <div class="grid grid-cols-4 gap-1.5">
+                                <button type="button" class="nap-prov-btn active bg-[#128a38] text-white" data-prov="Snap QR">
+                                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg>
+                                    <span class="text-[9.5px] font-extrabold italic">Snap QR</span>
+                                </button>
+                                <button type="button" class="nap-prov-btn bg-[#a85532] text-white" data-prov="B SCAN">
+                                    <span class="font-serif italic font-black text-xs">B</span>
+                                    <span class="text-[9px] tracking-wider font-bold">SCAN</span>
+                                    <svg class="w-3 h-3 shrink-0 opacity-90" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h5v5H1V1zm1 1v3h3V2H2zm8-1h5v5h-5V1zm1 1v3h3V2h-3zM1 10h5v5H1v-5zm1 1v3h3v-3H2zm8 0h2v2h-2v-2zm3 0h2v5h-5v-2h3v-3z"/></svg>
+                                </button>
+                                <button type="button" class="nap-prov-btn bg-gradient-to-r from-[#d97706] to-[#b45309] text-white" data-prov="Touch QR">
+                                    <span class="w-4 h-4 rounded-full bg-white/25 flex items-center justify-center text-[9px]">👆</span>
+                                    <span class="text-[9.5px] font-extrabold">Touch QR</span>
+                                </button>
+                                <button type="button" class="nap-prov-btn bg-[#e2e8f0] text-[#0f172a]" data-prov="Blink PAY">
+                                    <span class="text-sky-600 font-black text-xs">≡</span>
+                                    <div class="leading-none text-left">
+                                        <div class="text-[9px] font-black italic text-slate-900">Blink</div>
+                                        <div class="text-[7px] font-extrabold tracking-widest text-sky-700">PAY</div>
+                                    </div>
+                                </button>
+                                <button type="button" class="nap-prov-btn bg-gradient-to-r from-[#be185d] via-[#db2777] to-[#d97706] text-white" data-prov="taptap link">
+                                    <span class="text-[10px]">🔗</span>
+                                    <span class="text-[9px] font-bold">taptap <span class="font-normal opacity-90">link</span></span>
+                                </button>
+                                <button type="button" class="nap-prov-btn bg-[#f1f5f9] text-[#0284c7]" data-prov="Tap pay">
+                                    <svg class="w-3.5 h-3.5 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.55a11 11 0 0114.08 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>
+                                    <div class="leading-none text-left">
+                                        <div class="text-[10px] font-black text-sky-700">Tap</div>
+                                        <div class="text-[8px] font-bold text-amber-600">pay</div>
+                                    </div>
+                                </button>
+                                <button type="button" class="nap-prov-btn bg-[#111827] text-white" data-prov="SFW >>>">
+                                    <span class="font-display italic font-black text-[11px] tracking-tight">SFW</span>
+                                    <span class="text-emerald-400 font-black text-[11px] tracking-tighter">&gt;&gt;&gt;</span>
+                                </button>
+                                <button type="button" class="nap-prov-btn bg-[#4c1d95] text-white" data-prov="S Quick">
+                                    <span class="w-4 h-4 rounded-full bg-indigo-500 flex items-center justify-center font-black italic text-[10px]">S</span>
+                                    <span class="text-[9.5px] font-extrabold italic">Quick</span>
+                                </button>
                             </div>
-                            <div class="flex-1 space-y-1 text-[11px]">
-                                <div class="flex justify-between">
-                                    <span class="text-[#a88b68]">Kênh nhận:</span>
-                                    <span id="napChannelLabel" class="text-white font-bold">MB Bank</span>
+
+                            <!-- NHẬP SỐ TIỀN + NÚT XÓA NHANH -->
+                            <div class="space-y-1.5 pt-0.5">
+                                <div class="text-center text-xs font-bold text-[#e6d2b5]">Vui lòng nhập số tiền</div>
+                                <div class="relative max-w-[270px] mx-auto">
+                                    <input id="napAmountFormattedInput" type="text" inputmode="numeric" value="500,000" placeholder="10,000 - 300,000,000" class="w-full bg-[#120c09] border border-[#4a3321] focus:border-[#fde047] rounded-full py-1.5 pl-4 pr-9 text-center font-display font-extrabold text-sm text-white focus:outline-none shadow-inner">
+                                    <button type="button" id="btnClearNapAmount" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#b5946b] hover:bg-[#d4b083] text-[#1b130e] font-black text-xs flex items-center justify-center transition active:scale-90" title="Xóa số tiền">
+                                        ✕
+                                    </button>
                                 </div>
-                                <div class="flex justify-between">
-                                    <span class="text-[#a88b68]">Số TK / Ví:</span>
-                                    <span id="napAccLabel" class="font-mono text-amber-300 font-bold">8888 9999 6868</span>
+                            </div>
+
+                            <!-- LƯỚI 2x4 MỨC TIỀN CHỌN NHANH -->
+                            <div class="grid grid-cols-4 gap-1.5 max-w-[290px] mx-auto">
+                                <button type="button" class="nap-quick-btn" data-val="100000">100K</button>
+                                <button type="button" class="nap-quick-btn active" data-val="500000">500K</button>
+                                <button type="button" class="nap-quick-btn" data-val="1000000">1M</button>
+                                <button type="button" class="nap-quick-btn" data-val="5000000">5M</button>
+                                <button type="button" class="nap-quick-btn" data-val="10000000">10M</button>
+                                <button type="button" class="nap-quick-btn" data-val="50000000">50M</button>
+                                <button type="button" class="nap-quick-btn" data-val="100000000">100M</button>
+                                <button type="button" class="nap-quick-btn" data-val="299000000">299M</button>
+                            </div>
+
+                            <!-- NÚT TẠO MÃ -->
+                            <div class="pt-1 text-center">
+                                <button type="button" id="btnCreateNapQr" class="nap-tao-ma-btn px-10 py-2 rounded-full text-sm uppercase">
+                                    TẠO MÃ
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- VÙNG 2: NẠP THẺ CÀO -->
+                        <div id="napCenterCard" class="hidden space-y-2">
+                            <div class="text-center text-xs font-bold text-amber-300">Nạp điểm qua Thẻ Cào Điện Thoại</div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[10px] text-[#cbb08c] mb-0.5">Nhà mạng</label>
+                                    <select id="napCardTelco" class="w-full bg-[#120c09] border border-[#4a3321] rounded-full px-3 py-1.5 text-xs text-white font-bold focus:outline-none focus:border-amber-400">
+                                        <option value="Viettel">Viettel (Chiết khấu 0%)</option>
+                                        <option value="Mobifone">Mobifone (Chiết khấu 0%)</option>
+                                        <option value="Vinaphone">Vinaphone (Chiết khấu 0%)</option>
+                                    </select>
                                 </div>
-                                <div class="flex justify-between">
+                                <div>
+                                    <label class="block text-[10px] text-[#cbb08c] mb-0.5">Mệnh giá</label>
+                                    <select id="napCardValue" class="w-full bg-[#120c09] border border-[#4a3321] rounded-full px-3 py-1.5 text-xs text-amber-300 font-display font-bold focus:outline-none focus:border-amber-400">
+                                        <option value="50000">50,000 VNĐ</option>
+                                        <option value="100000">100,000 VNĐ</option>
+                                        <option value="200000">200,000 VNĐ</option>
+                                        <option value="500000" selected>500,000 VNĐ</option>
+                                        <option value="1000000">1,000,000 VNĐ</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <input id="napCardSeri" type="text" placeholder="Nhập số Seri thẻ..." class="w-full bg-[#120c09] border border-[#4a3321] rounded-full px-3.5 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-amber-400">
+                            <input id="napCardPin" type="text" placeholder="Nhập mã thẻ cào (PIN)..." class="w-full bg-[#120c09] border border-[#4a3321] rounded-full px-3.5 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-amber-400">
+                            <div class="pt-1 text-center">
+                                <button type="button" id="btnSubmitNapCard" class="nap-tao-ma-btn px-8 py-2 rounded-full text-xs uppercase">
+                                    NẠP THẺ NGAY
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- VÙNG 3: GIFTCODE -->
+                        <div id="napCenterGiftcode" class="hidden space-y-3 py-3">
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">🎁</div>
+                                <div class="text-xs font-bold text-amber-300">Nhập mã Giftcode nhận thưởng trực tiếp</div>
+                                <div class="text-[10px] text-[#a88b68]">Thử mã: <span class="font-mono text-emerald-400">ROYAL888</span> hoặc <span class="font-mono text-emerald-400">SICBOVIP</span></div>
+                            </div>
+                            <input id="napGiftcodeInput" type="text" placeholder="NHẬP MÃ GIFTCODE..." class="w-full max-w-[260px] mx-auto block bg-[#120c09] border border-[#4a3321] focus:border-[#fde047] rounded-full px-4 py-2 text-center font-display font-extrabold text-sm text-amber-300 uppercase focus:outline-none">
+                            <div class="text-center">
+                                <button type="button" id="btnSubmitGiftcode" class="nap-tao-ma-btn px-8 py-2 rounded-full text-xs uppercase">
+                                    NHẬN THƯỞNG
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- CỘT PHẢI: BƯỚC 1 (TRẠNG THÁI CHỜ) & BƯỚC 2 (MÃ VIETQR ĐỘNG + THÔNG TIN CK) -->
+                    <div class="md:w-[275px] shrink-0 flex flex-col gap-2">
+                        
+                        <!-- TRẠNG THÁI CHỜ (TRƯỚC KHI TẠO MÃ) -->
+                        <div id="napRightIdle" class="flex-1 flex flex-col gap-2">
+                            <div class="bg-[#1b130e] border border-[#5c4028] rounded-xl p-2.5 text-center space-y-2">
+                                <div class="text-[11px] font-bold text-[#e6d2b5]">Chấp nhận chuyển tiền từ</div>
+                                <div class="grid grid-cols-4 items-center gap-1 bg-[#120c09] border border-[#3d291a] rounded-lg px-1.5 py-2">
+                                    <!-- Logo VIETQR -->
+                                    <div class="flex items-center justify-center border-r border-[#3d291a] pr-1">
+                                        <span class="font-display font-black text-[9.5px] tracking-tighter"><span class="text-rose-500">V</span><span class="text-white">IETQR</span></span>
+                                    </div>
+                                    <!-- Logo napas -->
+                                    <div class="flex items-center justify-center gap-0.5 border-r border-[#3d291a] pr-1">
+                                        <span class="font-sans italic font-extrabold text-[9.5px] text-sky-400">napas</span>
+                                        <svg class="w-2.5 h-2.5 text-emerald-400 shrink-0" viewBox="0 0 12 12" fill="currentColor"><path d="M1 2l5 4-5 4V2zm5 0l5 4-5 4V2z"/></svg>
+                                    </div>
+                                    <!-- Logo ZaloPay -->
+                                    <div class="flex items-center justify-center border-r border-[#3d291a] pr-1">
+                                        <span class="text-[8.5px] font-extrabold text-sky-400">Zalo<span class="bg-emerald-500 text-slate-950 px-0.5 rounded-[2px] ml-0.5">Pay</span></span>
+                                    </div>
+                                    <!-- Logo momo -->
+                                    <div class="flex items-center justify-center">
+                                        <span class="bg-[#ae2070] text-white font-extrabold text-[7.5px] leading-none px-1 py-0.5 rounded-[3px] text-center">mo<br>mo</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex-1 bg-[#1b130e] border border-[#5c4028] rounded-xl p-3 flex flex-col items-center justify-center text-center gap-2.5 min-h-[145px]">
+                                <div class="text-xs font-semibold text-[#e6d2b5] leading-relaxed">
+                                    Mọi thắc mắc vui lòng<br>liên hệ Hỗ trợ
+                                </div>
+                                <button type="button" id="btnNapSupport" class="w-14 h-9 rounded-full bg-gradient-to-b from-[#b8976c] to-[#876a45] border border-[#f5deb3]/70 flex items-center justify-center shadow-md hover:brightness-110 active:scale-95 transition" title="Liên hệ CSKH 24/7">
+                                    <svg class="w-5 h-5 text-[#1f140c]" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2a9 9 0 00-9 9v5a3 3 0 003 3h2v-7H5v-1a7 7 0 0114 0v1h-3v7h2a2 2 0 01-2 2h-3v2h3a4 4 0 004-4v-8a9 9 0 00-9-9z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- TRẠNG THÁI HIỂN THỊ MÃ VIETQR ĐỘNG (BƯỚC 2) -->
+                        <div id="napRightQrActive" class="hidden flex-1 bg-[#1b130e] border-2 border-[#fde047] rounded-xl p-2.5 flex flex-col justify-between gap-2 shadow-[0_0_20px_rgba(250,204,21,0.25)]">
+                            <div class="flex items-center justify-between border-b border-[#3d291a] pb-1">
+                                <span class="text-[10px] font-bold text-amber-300 flex items-center gap-1">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    <span id="qrProviderBadge">Snap QR • VietQR</span>
+                                </span>
+                                <span class="text-[10px] font-mono font-extrabold bg-[#120c09] border border-amber-500/50 px-2 py-0.5 rounded-full text-amber-300">
+                                    ⏳ <span id="qrCountdownText">10:00</span>
+                                </span>
+                            </div>
+
+                            <!-- ẢNH MÃ QR ĐỘNG -->
+                            <div class="relative mx-auto bg-white p-1.5 rounded-xl shadow-lg border-2 border-amber-400 w-[138px] h-[138px] flex items-center justify-center">
+                                <img id="vietQrDynamicImg" src="" alt="Mã VietQR thanh toán" class="w-full h-full object-contain rounded-lg">
+                                <div id="qrExpiredMask" class="hidden absolute inset-0 bg-slate-950/90 rounded-lg flex flex-col items-center justify-center p-2 text-center">
+                                    <span class="text-rose-400 font-display font-extrabold text-xs">MÃ ĐÃ HẾT HẠN</span>
+                                    <span class="text-[9px] text-slate-300 mt-0.5">Vui lòng bấm Tạo mã khác</span>
+                                </div>
+                            </div>
+
+                            <!-- BẢNG THÔNG TIN CHUYỂN KHOẢN CHI TIẾT -->
+                            <div class="bg-[#120c09] border border-[#3d291a] rounded-lg p-2 space-y-1 text-[10.5px]">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[#a88b68]">Ngân hàng:</span>
+                                    <span id="qrInfoBank" class="font-bold text-white">VPBank</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[#a88b68]">Số tài khoản:</span>
+                                    <div class="flex items-center gap-1">
+                                        <span id="qrInfoAccNo" class="font-mono font-extrabold text-amber-300">0343887606</span>
+                                        <button type="button" class="qr-copy-mini" data-copy-target="qrInfoAccNo">Copy</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[#a88b68]">Chủ TK:</span>
+                                    <span id="qrInfoAccName" class="font-bold text-white truncate max-w-[145px]">TRAN THI TUYET NGA</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[#a88b68]">Số tiền:</span>
+                                    <div class="flex items-center gap-1">
+                                        <span id="qrInfoAmount" class="font-display font-extrabold text-emerald-400">500,000 VNĐ</span>
+                                        <button type="button" class="qr-copy-mini" data-copy-raw="amount">Copy</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between gap-1">
                                     <span class="text-[#a88b68]">Nội dung CK:</span>
-                                    <span id="napMemoLabel" class="font-mono text-emerald-400 font-bold">BNHUPPPI 5M</span>
+                                    <div class="flex items-center gap-1">
+                                        <span id="qrInfoMemo" class="font-mono font-extrabold text-rose-400">BNHUPPPI NP000000</span>
+                                        <button type="button" class="qr-copy-mini" data-copy-target="qrInfoMemo">Copy</button>
+                                    </div>
                                 </div>
-                                <div class="flex justify-between">
-                                    <span class="text-[#a88b68]">Số điểm nạp:</span>
-                                    <span id="napSelectedAmtText" class="font-display font-extrabold text-amber-300">$5,000,000</span>
-                                </div>
+                            </div>
+
+                            <!-- 2 NÚT HÀNH ĐỘNG BÊN DƯỚI QR -->
+                            <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+                                <button type="button" id="btnResetNapQr" class="py-1.5 px-2 rounded-full bg-[#2d2018] hover:bg-[#3f2d22] border border-[#a87c4f] text-[#f3e5d0] font-display font-bold text-[10px] transition active:scale-95">
+                                    TẠO MÃ KHÁC
+                                </button>
+                                <button type="button" id="btnConfirmTransferred" class="py-1.5 px-2 rounded-full bg-gradient-to-b from-emerald-500 to-emerald-700 hover:brightness-110 border border-emerald-200 text-white font-display font-extrabold text-[10px] shadow-md transition active:scale-95">
+                                    ĐÃ CHUYỂN KHOẢN
+                                </button>
                             </div>
                         </div>
 
-                        <div class="flex items-center justify-between pt-0.5">
-                            <span class="text-[10px] text-[#a88b68]">Hệ thống duyệt tự động sau 1.5s</span>
-                            <button id="btnConfirmDeposit" class="px-5 py-1.5 rounded-full bg-gradient-to-b from-emerald-500 to-emerald-700 hover:brightness-110 border border-emerald-200 text-white font-display font-extrabold text-xs shadow-lg active:scale-95 transition">
-                                XÁC NHẬN ĐÃ NẠP
-                            </button>
-                        </div>
                     </div>
                 </div>
 
@@ -1294,7 +1578,7 @@
                 </div>
 
                 <!-- 4. TAB LỊCH SỬ GIAO DỊCH -->
-                <div id="wpanel-LICHSU" class="wallet-panel hidden bg-[#1b130e] border border-[#4a3321] rounded-xl p-3 space-y-1.5 max-h-48 overflow-y-auto">
+                <div id="wpanel-LICHSU" class="wallet-panel hidden bg-[#1b130e] border border-[#4a3321] rounded-xl p-3 space-y-1.5 max-h-56 overflow-y-auto">
                     <div id="walletHistoryList" class="space-y-1.5 text-xs"></div>
                 </div>
 
@@ -1413,6 +1697,14 @@
     <canvas id="fxCv"></canvas>
 
     <script>
+        /* Cấu hình tài khoản ngân hàng nhận tiền chuẩn VietQR */
+        const DEPOSIT_BANK_CONFIG = {
+            bankId: 'VPB',               // Mã ngân hàng VPBank chuẩn VietQR (BIN: 970432)
+            bankName: 'VPBank',
+            accountNo: '0343887606',
+            accountName: 'TRAN THI TUYET NGA'
+        };
+
         const SoundFX = {
             ctx: null,
             enabled: true,
@@ -1509,8 +1801,11 @@
             squeezeTimer: null,
             roundResolved: false,
             rutMethod: 'BANK',
-            napMethod: 'QR_BANK',
-            selectedNapAmount: 5000000,
+            napCategory: 'FLASHPAY',
+            napProvider: 'Snap QR',
+            selectedNapAmount: 500000,
+            activeQrOrder: null,
+            qrCountdownTimer: null,
             userBetTimes: {},
             betHistory: [],
             walletTransactions: [],
@@ -1584,13 +1879,12 @@
         }
 
         // TIME-SKIP: người chơi thoát lúc 7:00, mở lại lúc 8:00 -> mã phiên (#sessionId) chạy tiếp đúng thời gian thực.
-        // Lịch sử cầu không lưu nên không cần bù; cầu được tạo ngẫu nhiên lại khi vào game.
         function applyTimeSkip(lastActiveAt) {
             if (!isNum(lastActiveAt)) return 0;
             const elapsed = Date.now() - lastActiveAt;
-            if (elapsed < ROUND_MS) return 0;                       // chưa đủ 1 phiên, hoặc đồng hồ máy bị chỉnh lùi
+            if (elapsed < ROUND_MS) return 0;
             const missed = Math.floor(elapsed / ROUND_MS);
-            state.sessionId += missed;                              // startNewRound() sẽ ++ để ra phiên mới kế tiếp
+            state.sessionId += missed;
             return missed;
         }
 
@@ -1600,7 +1894,6 @@
                 const val = id => { const el = document.getElementById(id); return el ? el.value : ''; };
                 localStorage.setItem(SAVE_KEY, JSON.stringify({
                     lastActiveAt: Date.now(),
-                    // cược của ván CHƯA có kết quả: nếu thoát giữa chừng thì lần sau hoàn lại, không mất tiền
                     pendingBets: (!state.roundResolved && Object.keys(state.userBets).length)
                         ? { sid: state.sessionId, bets: state.userBets } : null,
                     balance: state.balance,
@@ -1626,7 +1919,6 @@
                     if (isNum(data.safeBalance) && data.safeBalance >= 0) state.safeBalance = data.safeBalance;
                     if (isNum(data.sessionId) && data.sessionId > 0) state.sessionId = Math.floor(data.sessionId);
 
-                    // Ván đang dở khi thoát: tiền cược đã bị trừ nhưng ván không còn nữa -> hoàn lại đúng 1 lần
                     if (data.pendingBets && data.pendingBets.bets && typeof data.pendingBets.bets === 'object') {
                         const refund = Object.values(data.pendingBets.bets).reduce((a, v) => a + (isNum(v) && v > 0 ? v : 0), 0);
                         if (refund > 0) { state.balance += refund; state.pendingRefund = refund; }
@@ -1645,8 +1937,6 @@
                     const okTx = t => t && typeof t.id === 'string' && isNum(t.amount);
                     if (Array.isArray(data.walletTransactions)) state.walletTransactions = data.walletTransactions.filter(okTx);
 
-                    // Lệnh nạp/rút đang "Đang duyệt" mà trang bị tải lại giữa chừng: hoàn tất luôn để không mất tiền.
-                    // (Lệnh rút đã trừ tiền từ lúc gửi; lệnh nạp chưa được cộng nên cộng ở đây, đúng 1 lần.)
                     state.walletTransactions.forEach(tx => {
                         if (tx.status === 'Đang duyệt') {
                             if (tx.amount > 0) state.balance += tx.amount;
@@ -1657,7 +1947,6 @@
                     if (isNum(data.stPage)) stPage = data.stPage >= 1 ? 1 : 0;
 
                     applyTimeSkip(data.lastActiveAt);
-                    // Cầu KHÔNG được lưu: mỗi lần vào game là một chuỗi cầu ngẫu nhiên mới, nối tiếp mã phiên hiện tại
                     state.history = makeFillerHistory(HISTORY_MIN, state.sessionId);
 
                     if (data.bank && typeof data.bank === 'object') {
@@ -1681,7 +1970,6 @@
             saveGameData();
         }
 
-        // Đưa trạng thái đã khôi phục lên giao diện (phỉnh đang chọn, nút Nặn bát)
         function syncLoadedUI() {
             document.querySelectorAll('.chip-btn').forEach(b => b.classList.toggle('selected', b.dataset.val === String(state.selectedChip)));
             const st = $('squeezeStatusText');
@@ -1705,20 +1993,19 @@
                 el.addEventListener('input', saveGameData);
                 el.addEventListener('change', saveGameData);
             });
-            // Chặn giữ đè để bôi xanh / hiện menu trên điện thoại (trừ ô nhập liệu)
             const isField = e => e.target && e.target.closest && e.target.closest('input, textarea');
             document.addEventListener('contextmenu', e => { if (!isField(e)) e.preventDefault(); });
             document.addEventListener('selectstart', e => { if (!isField(e)) e.preventDefault(); });
             document.addEventListener('dragstart', e => { if (!isField(e)) e.preventDefault(); });
             window.addEventListener('beforeunload', saveGameData);
-            window.addEventListener('pagehide', saveGameData);   // iOS Safari không phải lúc nào cũng bắn beforeunload
+            window.addEventListener('pagehide', saveGameData);
             document.addEventListener('visibilitychange', () => { if (document.hidden) saveGameData(); });
         }
 
         // =====================================================================
         //  MODAL LỊCH SỬ CƯỢC (bấm vào avatar người chơi)
         // =====================================================================
-        const BH_PER_PAGE = 3;   // số VÁN mỗi trang (mỗi ván có nhiều cửa + 1 dòng tổng)
+        const BH_PER_PAGE = 3;
         let bhPage = 1;
         const pad2 = n => String(n).padStart(2, '0');
 
@@ -1737,7 +2024,6 @@
         function renderBetHistory() {
             const body = $('betHistoryBody');
             if (!body) return;
-            // Gom các cửa cùng một phiên thành 1 ván (betHistory đã xếp mới -> cũ)
             const rounds = [];
             state.betHistory.forEach(r => {
                 const last = rounds[rounds.length - 1];
@@ -1756,7 +2042,7 @@
                 body.innerHTML = rounds.slice((bhPage - 1) * BH_PER_PAGE, bhPage * BH_PER_PAGE).map(rd => {
                     let totalBet = 0, totalGet = 0;
                     const rowsHtml = rd.rows.map(r => {
-                        const get = isNum(r.payout) ? r.payout : (r.win ? r.profit + r.amount : 0);   // bản ghi cũ chưa có payout
+                        const get = isNum(r.payout) ? r.payout : (r.win ? r.profit + r.amount : 0);
                         const net = get - r.amount;
                         totalBet += r.amount; totalGet += get;
                         const d = new Date(isNum(r.betTime) ? r.betTime : r.timestamp);
@@ -2165,21 +2451,10 @@
             if (btnCopyMd5) {
                 btnCopyMd5.addEventListener('click', () => {
                     const text = (document.getElementById('sessionMd5') || {}).textContent || '';
-                    const done = () => {
+                    copyPlainText(text, () => {
                         btnCopyMd5.textContent = 'ĐÃ CHÉP';
                         setTimeout(() => { btnCopyMd5.textContent = 'COPY'; }, 1100);
-                    };
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(text).then(done).catch(done);
-                    } else {
-                        const ta = document.createElement('textarea');
-                        ta.value = text;
-                        document.body.appendChild(ta);
-                        ta.select();
-                        try { document.execCommand('copy'); } catch (e) {}
-                        ta.remove();
-                        done();
-                    }
+                    });
                 });
             }
 
@@ -2193,7 +2468,7 @@
                 SoundFX.chip();
             });
 
-                        document.getElementById('btnSqueezeMode').addEventListener('click', () => {
+            document.getElementById('btnSqueezeMode').addEventListener('click', () => {
                 state.squeezeEnabled = !state.squeezeEnabled;
                 const statusEl = document.getElementById('squeezeStatusText');
                 statusEl.textContent = state.squeezeEnabled ? 'BẬT' : 'TẮT';
@@ -2224,6 +2499,27 @@
             $('stNext').onclick = () => { if (stPage < 1) { stPage++; stRender(1); saveGameData(); } };
             addEventListener('keydown', e => { if (sm.classList.contains('hidden')) return; if (e.key === 'ArrowLeft') $('stPrev').click(); if (e.key === 'ArrowRight') $('stNext').click(); if (e.key === 'Escape') sm.classList.add('hidden'); });
             addEventListener('resize', () => { if (!sm.classList.contains('hidden')) stFit(); });
+        }
+
+        function copyPlainText(text, onSuccess) {
+            if (!text) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => { if (onSuccess) onSuccess(); }).catch(() => fallbackCopy(text, onSuccess));
+            } else {
+                fallbackCopy(text, onSuccess);
+            }
+        }
+
+        function fallbackCopy(text, onSuccess) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            ta.remove();
+            if (onSuccess) onSuccess();
         }
 
         function showTxToast(title, desc, tone = 'emerald') {
@@ -2304,6 +2600,19 @@
             }
         }
 
+        /* Reset trạng thái QR động của tab Nạp */
+        function resetDepositQrStep() {
+            clearInterval(state.qrCountdownTimer);
+            state.qrCountdownTimer = null;
+            state.activeQrOrder = null;
+            const idleEl = document.getElementById('napRightIdle');
+            const activeEl = document.getElementById('napRightQrActive');
+            const expiredMask = document.getElementById('qrExpiredMask');
+            if (idleEl) idleEl.classList.remove('hidden');
+            if (activeEl) activeEl.classList.add('hidden');
+            if (expiredMask) expiredMask.classList.add('hidden');
+        }
+
         function setupWalletUI() {
             const wModal = document.getElementById('walletModal');
             const receiptModal = document.getElementById('withdrawReceiptModal');
@@ -2332,6 +2641,7 @@
                 });
             });
 
+            /* ================= PHẦN RÚT TIỀN ================= */
             document.querySelectorAll('.rut-method-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     state.rutMethod = btn.dataset.method;
@@ -2419,94 +2729,268 @@
                 }, 1500);
             });
 
-            document.querySelectorAll('.nap-method-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    state.napMethod = btn.dataset.napmethod;
-                    document.querySelectorAll('.nap-method-btn').forEach(b => {
-                        const active = b.dataset.napmethod === state.napMethod;
-                        b.className = active
-                            ? 'nap-method-btn active relative flex-1 sm:flex-none py-2 px-2.5 rounded-xl border-2 border-[#fde047] bg-gradient-to-r from-[#c78d46] to-[#8c5828] text-white font-display font-extrabold text-[11px] sm:text-xs text-center shadow-md transition'
-                            : 'nap-method-btn relative flex-1 sm:flex-none py-2 px-2.5 rounded-xl border border-[#5c4028] bg-[#2d2018] text-[#d6bfa0] font-display font-bold text-[11px] sm:text-xs text-center transition';
+            /* ================= PHẦN NẠP TIỀN 3 CỘT + VIETQR ĐỘNG ================= */
+            const napInput = document.getElementById('napAmountFormattedInput');
+
+            function setNapAmount(numVal) {
+                const clean = Math.max(0, Math.floor(Number(numVal) || 0));
+                state.selectedNapAmount = clean;
+                if (napInput) {
+                    napInput.value = clean > 0 ? clean.toLocaleString('en-US') : '';
+                }
+                document.querySelectorAll('.nap-quick-btn').forEach(btn => {
+                    btn.classList.toggle('active', Number(btn.dataset.val) === clean);
+                });
+            }
+
+            if (napInput) {
+                napInput.addEventListener('input', () => {
+                    const digitsOnly = napInput.value.replace(/[^\d]/g, '');
+                    const num = digitsOnly ? parseInt(digitsOnly, 10) : 0;
+                    state.selectedNapAmount = num;
+                    napInput.value = num > 0 ? num.toLocaleString('en-US') : '';
+                    document.querySelectorAll('.nap-quick-btn').forEach(btn => {
+                        btn.classList.toggle('active', Number(btn.dataset.val) === num);
                     });
-                    const chEl = document.getElementById('napChannelLabel');
-                    const accEl = document.getElementById('napAccLabel');
-                    if (state.napMethod === 'QR_BANK') {
-                        chEl.textContent = 'MB Bank';
-                        accEl.textContent = '8888 9999 6868';
-                    } else if (state.napMethod === 'EWALLET') {
-                        chEl.textContent = 'Ví MoMo / ZaloPay';
-                        accEl.textContent = '0988 *** 888';
-                    } else {
-                        chEl.textContent = 'Thẻ Cào Tự Động';
-                        accEl.textContent = 'SERI-99281726';
-                    }
-                    SoundFX.chip();
                 });
+            }
+
+            document.getElementById('btnClearNapAmount').addEventListener('click', () => {
+                setNapAmount(0);
+                if (napInput) napInput.focus();
+                SoundFX.chip();
             });
 
-            function syncNapAmountDisplay(val) {
-                const cleanAmt = Math.max(0, Math.floor(Number(val) || 0));
-                state.selectedNapAmount = cleanAmt;
-                document.getElementById('napSelectedAmtText').textContent = `$${cleanAmt.toLocaleString('en-US')}`;
-                document.getElementById('napMemoLabel').textContent = `BNHUPPPI ${formatMoney(cleanAmt)}`;
-                document.querySelectorAll('.nap-pack-btn').forEach(b => {
-                    const active = Number(b.dataset.add) === cleanAmt;
-                    b.className = active
-                        ? 'nap-pack-btn active py-1.5 rounded-lg bg-[#573b29] border-2 border-[#fde047] text-white font-display font-extrabold text-xs transition active:scale-95'
-                        : 'nap-pack-btn py-1.5 rounded-lg bg-[#2d2018] hover:bg-[#453124] border border-amber-500/50 text-amber-300 font-display font-extrabold text-xs transition active:scale-95';
-                });
-            }
-
-            const napCustomInput = document.getElementById('napCustomAmountInput');
-            if (napCustomInput) {
-                napCustomInput.addEventListener('input', (e) => {
-                    syncNapAmountDisplay(e.target.value);
-                });
-            }
-
-            document.querySelectorAll('.nap-pack-btn').forEach(btn => {
+            document.querySelectorAll('.nap-quick-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const packVal = Number(btn.dataset.add);
-                    if (napCustomInput) napCustomInput.value = packVal;
-                    syncNapAmountDisplay(packVal);
+                    setNapAmount(Number(btn.dataset.val));
                     SoundFX.chip();
                 });
             });
 
-            document.getElementById('btnConfirmDeposit').addEventListener('click', () => {
-                const addVal = state.selectedNapAmount;
-                if (!addVal || addVal < 1000) {
-                    showTxToast('⚠️ SỐ TIỀN KHÔNG HỢP LỆ', 'Vui lòng nhập số tiền nạp tối thiểu $1,000', 'rose');
+            document.querySelectorAll('.nap-prov-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.napProvider = btn.dataset.prov;
+                    document.querySelectorAll('.nap-prov-btn').forEach(b => {
+                        b.classList.toggle('active', b.dataset.prov === state.napProvider);
+                    });
+                    SoundFX.chip();
+                });
+            });
+
+            document.querySelectorAll('.nap-cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.napCategory = btn.dataset.napcat;
+                    document.querySelectorAll('.nap-cat-btn').forEach(b => {
+                        b.classList.toggle('active', b.dataset.napcat === state.napCategory);
+                    });
+                    resetDepositQrStep();
+                    const isCard = state.napCategory === 'CARD';
+                    const isGift = state.napCategory === 'GIFTCODE';
+                    document.getElementById('napCenterStandard').classList.toggle('hidden', isCard || isGift);
+                    document.getElementById('napCenterCard').classList.toggle('hidden', !isCard);
+                    document.getElementById('napCenterGiftcode').classList.toggle('hidden', !isGift);
+                    SoundFX.chip();
+                });
+            });
+
+            document.getElementById('btnNapSupport').addEventListener('click', () => {
+                SoundFX.chip();
+                showTxToast('🎧 HỖ TRỢ TRỰC TUYẾN 24/7', 'CSKH đang trực tuyến! Vui lòng giữ lại mã giao dịch khi cần đối soát.', 'amber');
+            });
+
+            /* Bấm TẠO MÃ -> Sinh QR VietQR động + Đếm ngược 10:00 */
+            document.getElementById('btnCreateNapQr').addEventListener('click', () => {
+                const amount = state.selectedNapAmount;
+                if (!amount || amount < 10000 || amount > 300000000) {
+                    showTxToast('⚠️ SỐ TIỀN KHÔNG HỢP LỆ', 'Vui lòng nhập số tiền từ 10,000 đến 300,000,000 VNĐ', 'rose');
                     return;
                 }
+
+                const txCode = `NP${Math.floor(100000 + Math.random() * 900000)}`;
+                const memo = `BNHUPPPI ${txCode}`;
+                const qrUrl = `https://img.vietqr.io/image/${DEPOSIT_BANK_CONFIG.bankId}-${DEPOSIT_BANK_CONFIG.accountNo}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(DEPOSIT_BANK_CONFIG.accountName)}`;
+
+                state.activeQrOrder = {
+                    txCode,
+                    amount,
+                    memo,
+                    provider: `${state.napCategory} • ${state.napProvider}`,
+                    expired: false
+                };
+
+                document.getElementById('qrProviderBadge').textContent = `${state.napProvider} • VietQR`;
+                document.getElementById('vietQrDynamicImg').src = qrUrl;
+                document.getElementById('qrInfoBank').textContent = DEPOSIT_BANK_CONFIG.bankName;
+                document.getElementById('qrInfoAccNo').textContent = DEPOSIT_BANK_CONFIG.accountNo;
+                document.getElementById('qrInfoAccName').textContent = DEPOSIT_BANK_CONFIG.accountName;
+                document.getElementById('qrInfoAmount').textContent = `${amount.toLocaleString('en-US')} VNĐ`;
+                document.getElementById('qrInfoMemo').textContent = memo;
+                document.getElementById('qrExpiredMask').classList.add('hidden');
+
+                document.getElementById('napRightIdle').classList.add('hidden');
+                document.getElementById('napRightQrActive').classList.remove('hidden');
+
+                clearInterval(state.qrCountdownTimer);
+                let secLeft = 600; // 10:00
+                const cdText = document.getElementById('qrCountdownText');
+                const renderCd = () => {
+                    const m = String(Math.floor(secLeft / 60)).padStart(2, '0');
+                    const s = String(secLeft % 60).padStart(2, '0');
+                    if (cdText) cdText.textContent = `${m}:${s}`;
+                };
+                renderCd();
+
+                state.qrCountdownTimer = setInterval(() => {
+                    secLeft--;
+                    if (secLeft <= 0) {
+                        secLeft = 0;
+                        renderCd();
+                        clearInterval(state.qrCountdownTimer);
+                        if (state.activeQrOrder) state.activeQrOrder.expired = true;
+                        document.getElementById('qrExpiredMask').classList.remove('hidden');
+                        showTxToast('⌛ MÃ QR ĐÃ HẾT HẠN', 'Vui lòng bấm TẠO MÃ KHÁC để lấy mã giao dịch mới.', 'rose');
+                    } else {
+                        renderCd();
+                    }
+                }, 1000);
+
+                SoundFX.chip();
+                showTxToast('📲 ĐÃ TẠO MÃ VIETQR ĐỘNG', `Quét mã để chuyển ${amount.toLocaleString('en-US')} VNĐ`, 'emerald');
+            });
+
+            /* Các nút Copy nhanh trong bảng thông tin QR */
+            document.querySelectorAll('.qr-copy-mini').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    let textToCopy = '';
+                    if (btn.dataset.copyRaw === 'amount' && state.activeQrOrder) {
+                        textToCopy = String(state.activeQrOrder.amount);
+                    } else if (btn.dataset.copyTarget) {
+                        const targetEl = document.getElementById(btn.dataset.copyTarget);
+                        textToCopy = targetEl ? targetEl.textContent.trim() : '';
+                    }
+                    copyPlainText(textToCopy, () => {
+                        const oldText = btn.textContent;
+                        btn.textContent = 'Đã chép';
+                        SoundFX.chip();
+                        setTimeout(() => { btn.textContent = oldText; }, 1100);
+                    });
+                });
+            });
+
+            /* Nút TẠO MÃ KHÁC */
+            document.getElementById('btnResetNapQr').addEventListener('click', () => {
+                resetDepositQrStep();
+                SoundFX.chip();
+            });
+
+            /* Nút ĐÃ CHUYỂN KHOẢN -> Tạo giao dịch & duyệt cộng tiền sau 1.5s */
+            document.getElementById('btnConfirmTransferred').addEventListener('click', () => {
+                const order = state.activeQrOrder;
+                if (!order) return;
+                if (order.expired) {
+                    showTxToast('⚠️ MÃ QR ĐÃ HẾT HẠN', 'Vui lòng bấm TẠO MÃ KHÁC trước khi xác nhận!', 'rose');
+                    return;
+                }
+
+                const { txCode, amount, provider } = order;
                 const nowStr = new Date().toTimeString().slice(0, 8);
-                const txCode = `DP${Math.floor(100000 + Math.random() * 900000)}`;
                 const txRecord = {
                     id: txCode,
                     time: nowStr,
                     timestamp: Date.now(),
                     type: 'NẠP ĐIỂM',
-                    detail: document.getElementById('napChannelLabel').textContent,
-                    amount: addVal,
+                    detail: `${DEPOSIT_BANK_CONFIG.bankName} (${provider})`,
+                    amount: amount,
                     status: 'Đang duyệt'
                 };
+
                 state.walletTransactions.unshift(txRecord);
-                saveGameData();
+                resetDepositQrStep();
+                if (typeof saveGameData === 'function') saveGameData();
                 refreshWalletUI();
                 SoundFX.chip();
-                showTxToast('⏳ ĐANG KIỂM TRA GIAO DỊCH NẠP', `Mã #${txCode} • +$${addVal.toLocaleString('en-US')}`, 'amber');
+                showTxToast('⏳ ĐANG KIỂM TRA GIAO DỊCH NẠP', `Mã #${txCode} • +$${amount.toLocaleString('en-US')}`, 'amber');
 
                 setTimeout(() => {
-                    state.balance += addVal;
+                    state.balance += amount;
                     txRecord.status = 'Hoàn tất';
-                    saveGameData();
+                    if (typeof saveGameData === 'function') saveGameData();
                     updateMoneyUI();
                     refreshWalletUI();
                     SoundFX.win();
-                    showTxToast('✅ NẠP ĐIỂM THÀNH CÔNG', `+$${addVal.toLocaleString('en-US')} đã cộng vào tài khoản!`, 'emerald');
+                    showTxToast('✅ NẠP ĐIỂM THÀNH CÔNG', `+$${amount.toLocaleString('en-US')} đã cộng vào tài khoản!`, 'emerald');
                 }, 1500);
             });
 
+            /* Nạp Thẻ Cào */
+            document.getElementById('btnSubmitNapCard').addEventListener('click', () => {
+                const telco = document.getElementById('napCardTelco').value;
+                const val = Number(document.getElementById('napCardValue').value);
+                const seri = document.getElementById('napCardSeri').value.trim();
+                const pin = document.getElementById('napCardPin').value.trim();
+                if (seri.length < 6 || pin.length < 6) {
+                    showTxToast('⚠️ THIẾU THÔNG TIN THẺ', 'Vui lòng nhập đầy đủ Số Seri và Mã thẻ cào!', 'rose');
+                    return;
+                }
+                const txCode = `CD${Math.floor(100000 + Math.random() * 900000)}`;
+                const txRecord = {
+                    id: txCode,
+                    time: new Date().toTimeString().slice(0, 8),
+                    timestamp: Date.now(),
+                    type: 'NẠP THẺ CÀO',
+                    detail: `${telco} • Seri ${seri.slice(0, 6)}***`,
+                    amount: val,
+                    status: 'Đang duyệt'
+                };
+                state.walletTransactions.unshift(txRecord);
+                document.getElementById('napCardSeri').value = '';
+                document.getElementById('napCardPin').value = '';
+                if (typeof saveGameData === 'function') saveGameData();
+                refreshWalletUI();
+                SoundFX.chip();
+                showTxToast('⏳ ĐANG GẠCH THẺ TỰ ĐỘNG', `Thẻ ${telco} $${val.toLocaleString('en-US')}`, 'amber');
+
+                setTimeout(() => {
+                    state.balance += val;
+                    txRecord.status = 'Hoàn tất';
+                    if (typeof saveGameData === 'function') saveGameData();
+                    updateMoneyUI();
+                    refreshWalletUI();
+                    SoundFX.win();
+                    showTxToast('✅ NẠP THẺ THÀNH CÔNG', `+$${val.toLocaleString('en-US')} đã cộng vào số dư!`, 'emerald');
+                }, 1500);
+            });
+
+            /* Đổi Giftcode */
+            document.getElementById('btnSubmitGiftcode').addEventListener('click', () => {
+                const input = document.getElementById('napGiftcodeInput');
+                const code = (input.value || '').trim().toUpperCase();
+                const rewards = { ROYAL888: 2000000, SICBOVIP: 5000000, TANTHU: 1000000 };
+                const bonus = rewards[code];
+                if (!bonus) {
+                    showTxToast('⚠️ MÃ GIFTCODE KHÔNG HỢP LỆ', 'Mã không tồn tại hoặc đã hết lượt sử dụng.', 'rose');
+                    return;
+                }
+                input.value = '';
+                state.balance += bonus;
+                state.walletTransactions.unshift({
+                    id: `GC-${code}`,
+                    time: new Date().toTimeString().slice(0, 8),
+                    timestamp: Date.now(),
+                    type: 'GIFTCODE',
+                    detail: `Mã quà tặng ${code}`,
+                    amount: bonus,
+                    status: 'Hoàn tất'
+                });
+                if (typeof saveGameData === 'function') saveGameData();
+                updateMoneyUI();
+                refreshWalletUI();
+                SoundFX.win();
+                showTxToast('🎁 NHẬN GIFTCODE THÀNH CÔNG', `+$${bonus.toLocaleString('en-US')} từ mã ${code}!`, 'emerald');
+            });
+
+            /* ================= PHẦN KÉT SẮT ================= */
             document.getElementById('btnSafeDeposit').addEventListener('click', () => {
                 const val = Number(document.getElementById('safeAmountInput').value);
                 if (!val || val <= 0 || val > state.balance) return;
@@ -2946,7 +3430,7 @@
             const wonEntries = [];
             Object.entries(state.userBets).forEach(([betKey, amount]) => {
                 if (winningBets[betKey]) {
-                    const winAmt = Math.round(amount * winningBets[betKey]);   // tỷ lệ 9.5 có thể ra số lẻ -> làm tròn đồng nhất
+                    const winAmt = Math.round(amount * winningBets[betKey]);
                     totalWin += winAmt;
                     wonEntries.push([betKey, winAmt]);
                 }
@@ -2983,7 +3467,6 @@
                 }
             });
 
-            // Tổng tiền đã cược + tổng tiền nhận về (gồm cả vốn) + lãi/lỗ ròng của cả ván
             const totalStake = Object.values(state.userBets).reduce((a, b) => a + b, 0);
             const netRound = totalWin - totalStake;
 
@@ -2994,7 +3477,7 @@
                 triggerWinCoinBurst(wonEntries, totalWin);
             }
             if (netRound > 0) {
-                winCelebrate(netRound, d1, d2, d3, sum);          // chỉ ăn mừng khi cả ván có LÃI thật
+                winCelebrate(netRound, d1, d2, d3, sum);
             } else {
                 const typeStr = isTriple ? 'BÃO' : (sum >= 11 ? 'TÀI' : 'XỈU');
                 const tail = totalStake <= 0 ? '' : (netRound === 0 ? ' • Hòa vốn' : ` • Thua -$${formatMoney(-netRound)}`);
@@ -3009,12 +3492,12 @@
             const betRecords = Object.entries(state.userBets).map(([betKey, amount]) => {
                 const mult = winningBets[betKey];
                 const win = !!mult;
-                const payout = win ? Math.round(amount * mult) : 0;             // tiền nhận về (đã gồm vốn), thua = 0
+                const payout = win ? Math.round(amount * mult) : 0;
                 const bt = state.userBetTimes[betKey];
                 return {
                     sid: state.sessionId,
-                    timestamp: nowTs,                                // lúc ra kết quả
-                    betTime: (isNum(bt) && bt <= nowTs) ? bt : nowTs,// lúc đặt cược (phỉnh đầu tiên vào cửa này)
+                    timestamp: nowTs,
+                    betTime: (isNum(bt) && bt <= nowTs) ? bt : nowTs,
                     betKey,
                     amount,
                     dice: [...dice],
@@ -3022,13 +3505,13 @@
                     type: resultType,
                     win,
                     payout,
-                    profit: payout - amount                          // lãi/lỗ ròng của cửa này
+                    profit: payout - amount
                 };
-            }).sort((a, b) => b.betTime - a.betTime);                // mới đặt nhất lên trước, cùng chiều với các ván
+            }).sort((a, b) => b.betTime - a.betTime);
             if (betRecords.length) {
                 state.betHistory.unshift(...betRecords);
                 if (state.betHistory.length > BET_HISTORY_MAX) {
-                    let cut = BET_HISTORY_MAX;                       // không cắt ngang một ván, tránh tổng ván bị sai
+                    let cut = BET_HISTORY_MAX;
                     while (cut > 0 && state.betHistory[cut - 1].sid === state.betHistory[cut].sid) cut--;
                     state.betHistory.length = cut;
                 }
@@ -3067,10 +3550,8 @@
             const bowl = document.getElementById('squeezeBowl');
             const plateInner = document.getElementById('squeezePlateInner');
 
-            // Xếp 3 viên theo hình tam giác đều quanh tâm đĩa -> luôn cách nhau, không dính liền.
-            // Dùng % theo kích thước đĩa nên tự co giãn ở cả màn dọc lẫn màn ngang.
-            const RADIUS_PCT = 27;                       // khoảng cách từ tâm tới mỗi viên (% bề rộng đĩa)
-            const baseAngle = Math.random() * 360;       // xoay ngẫu nhiên cả cụm mỗi ván
+            const RADIUS_PCT = 27;
+            const baseAngle = Math.random() * 360;
             plateInner.innerHTML = [d1, d2, d3].map((val, i) => {
                 const ang = (baseAngle + i * 120 + (Math.random() * 14 - 7)) * Math.PI / 180;
                 const x = 50 + RADIUS_PCT * Math.cos(ang);
@@ -3107,8 +3588,9 @@
                 const dist = Math.hypot(curX, curY);
                 const tilt = Math.max(-14, Math.min(14, curX * 0.08));
                 bowl.style.transform = `translate3d(${curX}px, ${curY}px, 0) rotate(${tilt}deg)`;
-                if (dist > 105) {
-                    cleanup();
+
+                if (dist > 108) {
+                    cleanupDrag();
                     finishSqueezeAndReveal();
                 }
             };
@@ -3117,27 +3599,27 @@
                 if (!isDragging) return;
                 isDragging = false;
                 const dist = Math.hypot(curX, curY);
-                if (dist > 82) {
-                    cleanup();
+                if (dist > 78) {
+                    cleanupDrag();
                     finishSqueezeAndReveal();
                 } else {
+                    bowl.style.transition = 'transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)';
                     curX = 0;
                     curY = 0;
-                    bowl.style.transition = 'transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1)';
                     bowl.style.transform = 'translate3d(0px, 0px, 0) rotate(0deg)';
                 }
             };
 
-            const cleanup = () => {
+            function cleanupDrag() {
+                isDragging = false;
                 bowl.removeEventListener('mousedown', onStart);
                 window.removeEventListener('mousemove', onMove);
                 window.removeEventListener('mouseup', onEnd);
                 bowl.removeEventListener('touchstart', onStart);
                 window.removeEventListener('touchmove', onMove);
                 window.removeEventListener('touchend', onEnd);
-            };
+            }
 
-            bowl._cleanup = cleanup;
             bowl.addEventListener('mousedown', onStart);
             window.addEventListener('mousemove', onMove);
             window.addEventListener('mouseup', onEnd);
@@ -3145,211 +3627,213 @@
             window.addEventListener('touchmove', onMove, { passive: false });
             window.addEventListener('touchend', onEnd);
 
-            let autoSec = 12;
+            let autoSec = 10;
             document.getElementById('squeezeAutoCountdown').textContent = autoSec;
             clearInterval(state.squeezeTimer);
             state.squeezeTimer = setInterval(() => {
                 autoSec--;
-                document.getElementById('squeezeAutoCountdown').textContent = Math.max(0, autoSec);
+                document.getElementById('squeezeAutoCountdown').textContent = autoSec;
                 if (autoSec <= 0) {
+                    cleanupDrag();
                     finishSqueezeAndReveal();
                 }
             }, 1000);
         }
 
         function finishSqueezeAndReveal() {
-            if (state.roundResolved) return;
             clearInterval(state.squeezeTimer);
-
             const overlay = document.getElementById('squeezeOverlay');
             const bowl = document.getElementById('squeezeBowl');
-            if (bowl._cleanup) bowl._cleanup();
 
-            bowl.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
-            bowl.style.transform = 'translate3d(175px, -110px, 0) rotate(22deg) scale(0.8)';
-            bowl.style.opacity = '0';
-
-            const [d1, d2, d3] = state.pendingDice;
-            document.getElementById('bowlDice').innerHTML =
-                createDiceHTML(d1, 'bowl') + createDiceHTML(d2, 'bowl') + createDiceHTML(d3, 'bowl');
-            document.getElementById('shakerDome').classList.add('opened');
-
-            setTimeout(() => {
-                overlay.classList.add('hidden');
-                state.phase = 'RESULT';
-                document.getElementById('phaseLabel').textContent = 'MỞ BÁT';
-                document.getElementById('phaseLabel').className = 'text-[8px] font-bold uppercase tracking-wider text-rose-400 mt-0.5';
-                evaluateRound(d1, d2, d3);
+            if (!overlay.classList.contains('hidden')) {
+                bowl.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
+                bowl.style.transform = 'translate3d(175px, -135px, 0) rotate(22deg) scale(0.88)';
+                bowl.style.opacity = '0';
 
                 setTimeout(() => {
-                    startNewRound();
-                }, 6000);
-            }, 420);
+                    overlay.classList.add('hidden');
+                    const dome = document.getElementById('shakerDome');
+                    dome.classList.remove('shaking');
+                    dome.classList.add('opened');
+
+                    const [d1, d2, d3] = state.pendingDice;
+                    state.phase = 'RESULT';
+                    document.getElementById('phaseLabel').textContent = 'KẾT QUẢ';
+                    document.getElementById('phaseLabel').className = 'text-[8px] font-bold uppercase tracking-wider text-amber-400 mt-0.5';
+                    evaluateRound(d1, d2, d3);
+                }, 400);
+            } else {
+                const dome = document.getElementById('shakerDome');
+                dome.classList.remove('shaking');
+                dome.classList.add('opened');
+                const [d1, d2, d3] = state.pendingDice;
+                state.phase = 'RESULT';
+                document.getElementById('phaseLabel').textContent = 'KẾT QUẢ';
+                document.getElementById('phaseLabel').className = 'text-[8px] font-bold uppercase tracking-wider text-amber-400 mt-0.5';
+                evaluateRound(d1, d2, d3);
+            }
         }
 
         function startNewRound() {
-            const histChanged = cleanExpiredHistory();
-            const histFilled = ensureHistoryFloor();
-            if (histChanged || histFilled) renderHistory();
+            clearInterval(state.squeezeTimer);
+            document.getElementById('squeezeOverlay').classList.add('hidden');
 
-            clearInterval(botRushTimer);
-            clearInterval(botRushTimer2);
-            clearInterval(crowdRushTimer);
+            if (cleanExpiredHistory()) { ensureHistoryFloor(); renderHistory(); }
+
+            state.sessionId++;
+            state.phase = 'BETTING';
+            state.timeLeft = 25;
+            state.roundResolved = false;
+
+            const chosenOutcome = state.forcedNextOutcome || null;
+            state.forcedNextOutcome = null;
+            state.pendingDice = generateRiggedOrRandomDice(chosenOutcome);
 
             if (Object.keys(state.userBets).length > 0) {
                 state.lastUserBets = { ...state.userBets };
             }
-
             state.userBets = {};
             state.userBetTimes = {};
             state.botBets = {};
-            state.roundResolved = false;
-            BOTS.forEach(b => { b.bets = {}; });
+            BOTS.forEach(b => b.bets = {});
 
-            const deltaPlayers = Math.floor(Math.random() * 11) - 4;
-            state.roomPlayers = Math.max(122, Math.min(245, state.roomPlayers + deltaPlayers));
+            const deltaPlayers = Math.floor(Math.random() * 11) - 5;
+            state.roomPlayers = Math.max(96, Math.min(248, state.roomPlayers + deltaPlayers));
             const roomCountEl = document.getElementById('roomPlayerCount');
             if (roomCountEl) roomCountEl.textContent = state.roomPlayers;
 
-            state.pendingDice = generateRiggedOrRandomDice(state.forcedNextOutcome);
-            state.forcedNextOutcome = null;
-
-            state.sessionId++;
-            document.getElementById('sessionId').textContent = `#${state.sessionId}`;
-            saveGameData();
-            const md5El = document.getElementById('sessionMd5');
-            if (md5El) {
-                const chars = '0123456789abcdef';
-                let hash = '';
-                for (let i = 0; i < 32; i++) hash += chars[Math.floor(Math.random() * 16)];
-                md5El.textContent = hash;
-            }
-            updateMoneyUI();
-
-            document.querySelectorAll('.bet-cell').forEach(c => {
-                c.classList.remove('winner');
-                c.querySelectorAll('.board-chip-scatter, .user-bet-badge, .cell-win-amount, .cell-total-pool').forEach(el => el.remove());
+            document.querySelectorAll('.bet-cell').forEach(cell => {
+                cell.classList.remove('winner');
+                const uBadge = cell.querySelector('.user-bet-badge');
+                if (uBadge) uBadge.remove();
+                const poolTag = cell.querySelector('.cell-total-pool');
+                if (poolTag) poolTag.remove();
+                const winTag = cell.querySelector('.cell-win-amount');
+                if (winTag) winTag.remove();
             });
+            updateMoneyUI();
+            saveGameData();
 
-            state.phase = 'SHAKING';
-            document.getElementById('phaseLabel').textContent = 'XÓC ĐĨA';
-            document.getElementById('phaseLabel').className = 'text-[8px] font-bold uppercase tracking-wider text-amber-400 mt-0.5';
+            document.getElementById('sessionId').textContent = `#${state.sessionId}`;
+            const md5Hash = Array.from({length: 32}, () => Math.floor(Math.random()*16).toString(16)).join('');
+            document.getElementById('sessionMd5').textContent = md5Hash;
+
             const dome = document.getElementById('shakerDome');
-            dome.classList.remove('opened');
-            dome.classList.add('shaking');
+            dome.classList.remove('opened', 'shaking');
 
-            let shakeCount = 0;
-            const shakeInterval = setInterval(() => {
-                SoundFX.shake();
-                shakeCount++;
-                if (shakeCount > 10) clearInterval(shakeInterval);
-            }, 160);
+            document.getElementById('phaseLabel').textContent = 'ĐẶT CƯỢC';
+            document.getElementById('phaseLabel').className = 'text-[8px] font-bold uppercase tracking-wider text-emerald-400 mt-0.5';
 
-            setTimeout(() => {
-                dome.classList.remove('shaking');
-                state.phase = 'BETTING';
-                state.timeLeft = 25;
-                document.getElementById('phaseLabel').textContent = 'ĐẶT CƯỢC';
-                document.getElementById('phaseLabel').className = 'text-[8px] font-bold uppercase tracking-wider text-emerald-400 mt-0.5';
-                showBanner('BẮT ĐẦU CƯỢC', 'Mời bạn chọn phỉnh và đặt cửa', 1400);
+            showBanner('BẮT ĐẦU ĐẶT CƯỢC', 'Mời bạn chọn cửa đặt!', 1300);
 
-                simulateBotAction();
-                simulateCrowdRoomBets();
-
-                botRushTimer = setInterval(() => {
-                    if (state.phase === 'BETTING' && state.timeLeft > 1) simulateBotAction();
-                }, 850);
-
-                botRushTimer2 = setInterval(() => {
-                    if (state.phase === 'BETTING' && state.timeLeft > 1) simulateBotAction();
-                }, 1350);
-
-                crowdRushTimer = setInterval(() => {
-                    if (state.phase === 'BETTING' && state.timeLeft > 1) simulateCrowdRoomBets();
-                }, 900);
-            }, 2200);
-        }
-
-        function openBowlAndResolve() {
             clearInterval(botRushTimer);
             clearInterval(botRushTimer2);
             clearInterval(crowdRushTimer);
 
-            const [d1, d2, d3] = state.pendingDice;
+            simulateBotAction();
+            simulateCrowdRoomBets();
 
-            if (state.squeezeEnabled) {
-                openSqueezeMode(d1, d2, d3);
-                return;
-            }
+            botRushTimer = setInterval(() => {
+                if (state.phase === 'BETTING' && state.timeLeft > 1) {
+                    simulateBotAction();
+                } else {
+                    clearInterval(botRushTimer);
+                }
+            }, 950);
 
-            state.phase = 'RESULT';
-            document.getElementById('phaseLabel').textContent = 'MỞ BÁT';
-            document.getElementById('phaseLabel').className = 'text-[8px] font-bold uppercase tracking-wider text-rose-400 mt-0.5';
+            botRushTimer2 = setInterval(() => {
+                if (state.phase === 'BETTING' && state.timeLeft > 1) {
+                    simulateBotAction();
+                } else {
+                    clearInterval(botRushTimer2);
+                }
+            }, 1350);
 
-            document.getElementById('bowlDice').innerHTML =
-                createDiceHTML(d1, 'bowl') + createDiceHTML(d2, 'bowl') + createDiceHTML(d3, 'bowl');
-
-            document.getElementById('shakerDome').classList.add('opened');
-
-            setTimeout(() => {
-                evaluateRound(d1, d2, d3);
-            }, 500);
-
-            setTimeout(() => {
-                startNewRound();
-            }, 6500);
+            crowdRushTimer = setInterval(() => {
+                if (state.phase === 'BETTING' && state.timeLeft > 1) {
+                    simulateCrowdRoomBets();
+                } else {
+                    clearInterval(crowdRushTimer);
+                }
+            }, 680);
         }
 
-        setInterval(() => {
-            if (state.phase === 'BETTING') {
+        function runGameLoop() {
+            setInterval(() => {
                 const timerEl = document.getElementById('timerCircle');
-                timerEl.textContent = state.timeLeft;
 
-                if (state.timeLeft === 20) {
-                    triggerSecond20SecretGlint();
-                }
-
-                if (state.timeLeft <= 5 && state.timeLeft > 0) {
-                    timerEl.classList.add('text-rose-500', 'border-rose-500');
-                    SoundFX.tick(true);
-                } else {
-                    timerEl.classList.remove('text-rose-500', 'border-rose-500');
-                }
-
-                if (state.timeLeft <= 0) {
-                    showBanner('NGƯNG CƯỢC', 'Chuẩn bị mở bát...', 1200);
-                    openBowlAndResolve();
-                } else {
+                if (state.phase === 'BETTING') {
                     state.timeLeft--;
+                    timerEl.textContent = state.timeLeft;
+
+                    if (state.timeLeft === 20) {
+                        triggerSecond20SecretGlint();
+                    }
+
+                    if (state.timeLeft <= 5 && state.timeLeft > 0) {
+                        timerEl.classList.add('text-rose-400', 'border-rose-500');
+                        SoundFX.tick(true);
+                    } else if (state.timeLeft > 5) {
+                        timerEl.classList.remove('text-rose-400', 'border-rose-500');
+                    }
+
+                    if (state.timeLeft <= 0) {
+                        state.phase = 'SHAKING';
+                        state.timeLeft = 10;
+                        timerEl.textContent = '🎲';
+                        timerEl.classList.remove('text-rose-400', 'border-rose-500');
+                        document.getElementById('phaseLabel').textContent = 'ĐANG XÓC';
+                        document.getElementById('phaseLabel').className = 'text-[8px] font-bold uppercase tracking-wider text-rose-400 mt-0.5';
+
+                        const dome = document.getElementById('shakerDome');
+                        dome.classList.add('shaking');
+                        showBanner('NGƯNG NHẬN CƯỢC', 'Đang xóc đĩa...', 1400);
+
+                        const shakeSoundInterval = setInterval(() => SoundFX.shake(), 140);
+
+                        setTimeout(() => {
+                            clearInterval(shakeSoundInterval);
+                            const [d1, d2, d3] = state.pendingDice;
+
+                            document.getElementById('bowlDice').innerHTML =
+                                createDiceHTML(d1, 'bowl') + createDiceHTML(d2, 'bowl') + createDiceHTML(d3, 'bowl');
+
+                            if (state.squeezeEnabled) {
+                                openSqueezeMode(d1, d2, d3);
+                            } else {
+                                finishSqueezeAndReveal();
+                            }
+                        }, 2200);
+                    }
+                } else if (state.phase === 'SQUEEZING' || state.phase === 'RESULT') {
+                    state.timeLeft--;
+                    if (state.phase === 'RESULT') {
+                        timerEl.textContent = Math.max(0, state.timeLeft);
+                    }
+                    if (state.timeLeft <= 0) {
+                        startNewRound();
+                    }
                 }
-            }
-        }, 1000);
+            }, 1000);
+        }
 
-        window.addEventListener('resize', fitBoardToScreen);
-        window.addEventListener('orientationchange', () => setTimeout(fitBoardToScreen, 120));
-
-        let gameBooted = false;
-        function bootGame() {
-            if (gameBooted) return;
-            gameBooted = true;
-            loadGameData();
+        window.addEventListener('DOMContentLoaded', () => {
             initBoardUI();
             setupBetHistoryUI();
+            loadGameData();
             attachPersistenceListeners();
-            setTimeout(scrollSelectedChipIntoView, 160);
-            startNewRound();
-            if (state.pendingRefund) {
-                const amt = state.pendingRefund; state.pendingRefund = 0;
-                setTimeout(() => showBanner('HOÀN TIỀN CƯỢC', `Ván đang dở lúc thoát đã hoàn $${formatMoney(amt)}`, 2600), 4200);
+            fitBoardToScreen();
+            scrollSelectedChipIntoView();
+            updateMoneyUI();
+            if (state.pendingRefund > 0) {
+                showTxToast('HOÀN CƯỢC PHIÊN TRƯỚC', `+$${state.pendingRefund.toLocaleString('en-US')} đã hoàn lại số dư`, 'amber');
+                delete state.pendingRefund;
             }
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', bootGame);
-        } else {
-            bootGame();
-        }
-        window.addEventListener('load', bootGame);
+            window.addEventListener('resize', fitBoardToScreen);
+            window.addEventListener('orientationchange', () => setTimeout(fitBoardToScreen, 120));
+            startNewRound();
+            runGameLoop();
+        });
     </script>
 </body>
 </html>
